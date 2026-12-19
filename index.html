@@ -636,7 +636,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   const render=()=>{
     places.innerHTML=P.map(p=>`<button type="button" role="tab" aria-selected="${p.id===sel}" data-id="${p.id}"><span class="en">${p.en}</span><span class="zh">${p.zh}</span></button>`).join('');
     const p=byId(sel);
-    card.innerHTML=`<div class="k"><span class="en">LAT students in</span><span class="zh">LAT 学生在</span></div><h3><span class="en">${p.en}</span><span class="zh">${p.zh}</span></h3>${CAP[p.id]?`<p style="margin:0;font-size:17px"><span class="en">${CAP[p.id][0]}</span><span class="zh">${CAP[p.id][1]}</span></p>`:''}`;
+    card.innerHTML=`<div class="k"><span class="en">LAT students in</span><span class="zh">LAT 学生在</span></div><h3><span class="en">${p.en}</span><span class="zh">${p.zh}</span></h3><p style="margin:0;font-size:17px"><span class="en">We have taught students here.</span><span class="zh">我们在这里教过学生。</span></p>`;
   };
   const pick=id=>{
     sel=id;render();
