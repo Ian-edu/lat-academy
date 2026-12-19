@@ -509,7 +509,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 <section class="band" id="stories">
   <div class="in">
     <h2><span class="en">Where our students are now</span><span class="zh">学生的近况</span></h2>
-    <p class="lead"><span class="en">Our students are studying in different parts of the world. Tap a pin or a place to see where they are now. Names are kept private.</span><span class="zh">我们的学生正在世界各地读书。点地球上的标记或地点，就能看到他们的近况。不写名字。</span></p>
+    <p class="lead"><span class="en">Our students are studying in different parts of the world. Tap a pin or a place to explore.</span><span class="zh">我们的学生正在世界各地读书。点地球上的标记或地点看看。</span></p>
     <div class="world">
       <div class="globe" id="globe"><svg id="gsvg" role="img" aria-label="Globe with pins where LAT Academy students are studying"></svg></div>
       <div>
@@ -636,7 +636,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   const render=()=>{
     places.innerHTML=P.map(p=>`<button type="button" role="tab" aria-selected="${p.id===sel}" data-id="${p.id}"><span class="en">${p.en}</span><span class="zh">${p.zh}</span></button>`).join('');
     const p=byId(sel);
-    card.innerHTML=`<div class="k"><span class="en">LAT students in</span><span class="zh">LAT 学生在</span></div><h3><span class="en">${p.en}</span><span class="zh">${p.zh}</span></h3><p style="margin:0;font-size:17px"><span class="en">We have taught students here.</span><span class="zh">我们在这里教过学生。</span></p>`;
+    card.innerHTML=`<div class="k"><span class="en">LAT students in</span><span class="zh">LAT 学生在</span></div><h3><span class="en">${p.en}</span><span class="zh">${p.zh}</span></h3>`;
   };
   const pick=id=>{
     sel=id;render();
