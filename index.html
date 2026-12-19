@@ -1,292 +1,668 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAT Academy — AI · Tuition · Finance · Study Abroad | AI 课程 · 学科辅导 · 财商教育 · 留学规划</title>
-<meta name="description" content="LAT Academy: AI courses & consultation, STEM & finance tuition, study abroad planning, and study-in-Malaysia services. Free consultation available."><!-- Open Graph / 社交分享预览 -->
+<meta charset="utf-8">
+<title>LAT Academy · 一对一教学、美股入门课与留学规划</title>
+<meta name="description" content="LAT Academy is an education academy in Malaysia: one-on-one online tuition for O Level, A Level and university subjects, a beginner US-stock course, and study-abroad guidance.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lat-academy.com/">
-<meta property="og:title" content="LAT Academy — AI 课程 · 学科辅导 · 财商教育 · 留学规划">
-<meta property="og:description" content="AI 课程与咨询、STEM 理科与财商课程，一站式留学规划与留马服务。免费咨询开放中。">
+<meta property="og:title" content="LAT Academy · 一对一教学、美股入门课与留学规划">
+<meta property="og:description" content="一对一线上教学：O Level、A Level 和大学科目，美股入门课，以及海外升学规划。">
 <meta property="og:image" content="https://lat-academy.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lat-academy.com/og-image.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --black:#0a0a0a; --black-2:#111111; --black-3:#1a1a17;
-  --gold:#d4af37; --gold-light:#e8cd6f; --gold-dark:#9c7f23;
-  --text:#f2efe6; --text-muted:#b8b2a0; --border:#2a2820;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--text);font-family:'Manrope','Noto Sans SC',sans-serif;line-height:1.7;font-weight:300}
-.serif{font-family:'Cinzel','Noto Sans SC',serif}
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-body.zh .en{display:none}
-body:not(.zh) .zh-t{display:none}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#161a19);--ink:light-dark(#2b2f2d,#e8e6e1);--soft:light-dark(#66706b,#a7b0ab);
+--teal:#55655e;--teal2:#3f4c47;--sand:light-dark(#ece4dc,#1f2523);--sage:light-dark(#dfe4dc,#1b2220);--line:light-dark(#e2ddd6,#2c3431);
+--acc:#a65f4e;--acc2:#8f4f40;--todo:light-dark(#fff3b0,#3d3714);--todoink:light-dark(#6b5a00,#f0dc7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+[data-l=en] .zh,[data-l=zh] .en{display:none}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,"Noto Sans SC",sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:600}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:var(--acc2)}
+.btn.g{border-color:currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d9b27a;outline-offset:2px}
+.todo{background:var(--todo);color:var(--todoink);border:1.5px dashed currentColor;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45;font-family:"Noto Sans SC",sans-serif}
+.todo b{font-weight:700}
+.tag{display:inline-block;background:var(--todo);color:var(--todoink);font-size:13px;padding:1px 8px;border-radius:6px;border:1px dashed currentColor;margin-left:6px;vertical-align:middle;font-family:"Noto Sans SC",sans-serif}
 
-/* Nav */
-nav{position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:100}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto}
-.logo{display:flex;flex-direction:column;line-height:1}
-.logo .lat{font-family:'Cinzel',serif;font-size:28px;font-weight:700;color:var(--gold);letter-spacing:2px}
-.logo .academy{font-size:9px;letter-spacing:6px;color:var(--gold-light);margin-top:3px}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;letter-spacing:.5px;transition:color .2s}
-.nav-links a:hover{color:var(--gold)}
-.lang-btn{background:none;border:1px solid var(--gold-dark);color:var(--gold);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
-.lang-btn:hover{background:var(--gold);color:var(--black)}
-@media(max-width:760px){.nav-links a{display:none}.nav-links .lang-btn{display:inline-block}}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--teal2);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo span{font-weight:400;opacity:.75}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 auto 0 12px;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decoration:underline}
+#lang{background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}nav .in{justify-content:space-between}}
+@media(max-width:420px){nav .btn{display:none}}
 
-/* Hero */
-.hero{padding:110px 0 90px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#1c1808 0%,var(--black) 60%)}
-.hero h1{font-family:'Cinzel','Noto Sans SC',serif;font-size:clamp(38px,6vw,64px);font-weight:600;color:var(--text);line-height:1.2}
-.hero h1 .gold{color:var(--gold)}
-.hero p{max-width:640px;margin:24px auto 0;color:var(--text-muted);font-size:18px}
-.hero-badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.badge{border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:13px;color:var(--gold-light)}
-.cta-row{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:15px 34px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:.5px;transition:all .2s}
-.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));color:var(--black)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.25)}
-.btn-outline{border:1px solid var(--gold-dark);color:var(--gold)}
-.btn-outline:hover{background:rgba(212,175,55,.08)}
+/* hero */
+.hero{background:var(--teal);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#dfe5e0}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:#cdd6d0;margin:0;padding:0;list-style:none}
+.hero .facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e3c9a8;margin-right:8px;vertical-align:middle}
+.art{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.art svg{display:block;width:100%;height:auto}
+.art .tag{position:absolute;right:12px;bottom:12px;margin:0}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
 
-/* Sections */
-section{padding:80px 0}
-.section-tag{color:var(--gold);font-size:13px;letter-spacing:4px;text-transform:uppercase;text-align:center}
-h2{font-family:'Cinzel','Noto Sans SC',serif;font-size:clamp(28px,4vw,40px);font-weight:600;text-align:center;margin-top:12px}
-.section-sub{text-align:center;color:var(--text-muted);max-width:600px;margin:16px auto 0}
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.svc:first-of-type{border-top:0;padding-top:0}
+.svc .k{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;padding:0;list-style:none}
+.chips li{background:var(--sand);border-radius:999px;padding:6px 14px;font-size:15px}
+.pts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.pts li{padding-left:28px;position:relative}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.levels>div{background:var(--sand);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.levels b{font-size:18px}.levels small{color:var(--soft);font-size:13px}
+.levels span{font-weight:600;color:var(--acc);margin-top:6px}
+@media(max-width:520px){.levels{grid-template-columns:minmax(0,1fr)}}
+.pts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--teal);box-shadow:inset 0 0 0 3px var(--bg),0 0 0 2px var(--teal)}
+/* digital */
+.digital{background:var(--sage)}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0}
+.prod{background:var(--bg);border-radius:18px;padding:14px 14px 20px}
+.prod h3{margin:16px 4px 6px}.prod .note{margin:0 4px 14px}
+.prod .ph{color:var(--soft)}
+.cover{aspect-ratio:4/3;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#fbfaf7}
+.cover span{font-size:13px;letter-spacing:.02em;opacity:.8;margin-bottom:auto}
+.cover b{font-size:24px;line-height:1.1;font-weight:600}
+.cover small{font-size:14px;opacity:.85}
+.c1{background:linear-gradient(160deg,#55655e 0 62%,#a65f4e 62% 100%)}
+.c4{background:linear-gradient(160deg,#a65f4e 0 62%,#c4a46b 62% 100%)}
+.cover.empty{align-items:center;justify-content:center;color:#3b3f3d;font-family:"Noto Sans SC",sans-serif;font-size:15px;border:2px dashed rgba(0,0,0,.25)}
+.soon{display:inline-block;margin:0 4px;font-size:13.5px;font-weight:600;color:var(--acc);border:1.5px solid currentColor;border-radius:999px;padding:3px 12px}
+.row2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:820px){.prods{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14.5px;color:var(--soft)}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
 
-/* Services */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
-.card{background:var(--black-2);border:1px solid var(--border);border-radius:12px;padding:32px 28px;cursor:pointer;position:relative;overflow:hidden;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease,border-color .3s}
-.card.vis{opacity:1;transform:translateY(0)}
-.card.vis:hover{border-color:var(--gold-dark);transform:translateY(-6px)}
-.card::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(212,175,55,.09),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
-.card:hover::after{left:135%}
-.card .icon{display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border:1px solid var(--gold-dark);border-radius:50%;font-size:24px;color:var(--gold);transition:transform .4s ease,background .4s ease}
-.card:hover .icon{transform:translateY(-4px) rotate(-8deg);background:rgba(212,175,55,.12)}
-.card h3{font-size:19px;font-weight:500;margin-top:16px;color:var(--text)}
-.card .zh-sub{color:var(--gold-light);font-size:14px;margin-top:2px}
-.card p{color:var(--text-muted);font-size:14.5px;margin-top:12px}
-.card ul{margin-top:12px;list-style:none}
-.card li{color:var(--text-muted);font-size:14px;padding:4px 0 4px 20px;position:relative}
-.card li::before{content:"◆";color:var(--gold);font-size:8px;position:absolute;left:0;top:11px}
-.card-toggle{position:absolute;top:24px;right:24px;width:28px;height:28px;border:1px solid var(--gold-dark);border-radius:50%;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;transition:transform .35s ease,background .35s ease,color .35s ease}
-.card.open .card-toggle{transform:rotate(45deg);background:var(--gold);color:var(--black)}
-.card-more{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .5s ease,margin-top .5s ease}
-.card.open .card-more{max-height:240px;opacity:1;margin-top:16px}
-.card-more p{border-top:1px solid var(--border);padding-top:14px;margin-top:0}
-@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.partner{background:var(--sand);border-radius:14px;padding:18px;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.partner b{font-size:18px}.partner small{color:var(--soft);font-size:14px}
+@media(max-width:460px){.partners{grid-template-columns:minmax(0,1fr)}}
 
-/* Consultation */
-.consult{background:linear-gradient(180deg,var(--black) 0%,#161203 50%,var(--black) 100%);text-align:center}
-.consult .free{display:inline-block;background:var(--gold);color:var(--black);font-weight:600;font-size:13px;letter-spacing:2px;padding:6px 18px;border-radius:20px;text-transform:uppercase}
-.consult h2{margin-top:20px}
-.consult-points{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.consult-points span{color:var(--text-muted);font-size:14.5px}
-.consult-points b{color:var(--gold);font-weight:500}
+/* about */
+.about{background:var(--sand)}
+.about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:20px;border:2px dashed var(--todoink);background:var(--todo);color:var(--todoink);display:grid;place-items:center;text-align:center;padding:24px;font-family:"Noto Sans SC",sans-serif;font-size:15px}
+.photo svg{width:72px;height:72px;margin:0 auto 10px;display:block;opacity:.7}
+@media(max-width:760px){.about .in{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/10;max-width:520px}}
+.quote{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:500;margin:0 0 18px;max-width:none}
 
-/* Footer */
-footer{border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--text-muted);font-size:13.5px}
-footer .logo{align-items:center;margin-bottom:14px}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--bg);border-radius:18px;padding:18px 20px;margin-top:20px}
+.fphoto{width:110px;height:110px;border-radius:50%;border:2px dashed var(--todoink);background:var(--todo);color:var(--todoink);display:grid;place-content:center;justify-items:center;gap:4px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;text-align:center}
+.fphoto svg{width:28px;height:28px;opacity:.7}
+.fimg{width:128px;height:128px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 4px var(--sand),0 0 0 5px var(--line)}
+.founder h3{margin:0 0 4px}.founder .note{margin:0 0 10px}
+.chips.sm{margin:0 2px}.chips.sm li{font-size:13.5px;padding:4px 10px}
+@media(max-width:520px){.founder{grid-template-columns:minmax(0,1fr)}}
+.teamimg{display:block;width:100%;max-height:440px;object-fit:cover;object-position:center 60%;border-radius:20px;margin-top:22px}
+.tfacts{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tfacts>div{background:var(--bg);border-radius:18px;padding:20px}
+.tfacts h3{margin:0 0 6px}.tfacts .note{margin:0}
+@media(max-width:760px){.tfacts{grid-template-columns:minmax(0,1fr)}}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.story{border:2px dashed var(--todoink);background:var(--todo);color:var(--todoink);border-radius:16px;padding:20px;font-family:"Noto Sans SC",sans-serif;font-size:15px;min-height:170px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 14px}
+.vid{display:block;text-decoration:none;background:var(--sand);border-radius:16px;overflow:hidden;color:var(--ink)}
+.vid .cv{aspect-ratio:4/5;display:grid;place-items:center;color:#fbfaf7;position:relative}
+.vid .cv b{position:absolute;left:14px;bottom:12px;font-size:24px;font-weight:600}
+.vid .cv svg{width:56px;height:56px}
+.vid .cap{display:block;padding:10px 14px;font-size:14.5px;color:var(--soft)}
+.vid:hover .cap{color:var(--ink);text-decoration:underline}
+.v1{background:linear-gradient(160deg,#55655e,#3f4c47)}.v2{background:linear-gradient(160deg,#a65f4e,#8a6a5a)}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.pairs>div{border-radius:18px;padding:22px}
+.pairs .bad{background:var(--bg);border:1.5px solid var(--line)}.pairs .good{background:var(--teal);color:#fff}
+.pairs h3{margin:0 0 12px}.pairs ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.cmp{width:100%;border-collapse:collapse;margin-top:30px;font-size:15.5px}
+.cmp th,.cmp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--soft);font-weight:600}
+.cmp td:last-child{color:var(--teal2);font-weight:600}
+:root[data-theme=dark] .cmp td:last-child{color:#cfe0d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cmp td:last-child{color:#cfe0d6}}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.trust>div{background:var(--bg);border-radius:16px;padding:18px}
+.trust b{display:block;font-size:17px;margin-bottom:4px}
+.peek{margin:0 4px 12px;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft)}
+@media(max-width:700px){.pairs{grid-template-columns:minmax(0,1fr)}.cmp{font-size:14px}}
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:22px}
+.globe{max-width:460px;width:100%;margin:0 auto;aspect-ratio:1;cursor:grab;touch-action:none}
+.globe svg{width:100%;height:100%;display:block}
+.globe .sea{fill:light-dark(#dfe4dc,#1f2725);stroke:var(--line)}
+.globe .land{fill:light-dark(#b8c3ba,#3d4a45);stroke:var(--bg);stroke-width:.5}
+.globe .grat{fill:none;stroke:light-dark(rgba(85,101,94,.16),rgba(255,255,255,.07))}
+.pin{cursor:pointer}.pin .dot{fill:var(--acc);stroke:#fff;stroke-width:2}.pin .halo{fill:var(--acc);opacity:.25}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.places button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.places button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.wcard{background:var(--sand);border-radius:18px;padding:22px;min-height:150px}
+.wcard .k{color:var(--acc);font-weight:600;font-size:14px;margin-bottom:6px}
+.wcard h3{margin:0 0 10px}.wcard ul{margin:0;padding-left:18px}.wcard li{margin-bottom:6px}
+@media(max-width:760px){.world{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--sand);border-radius:16px;padding:22px;min-height:150px}
+.case .k{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.case p{margin:0}
+.story .q{font-size:42px;line-height:.6;font-family:Georgia,serif;display:block;margin-bottom:6px}
+@media(max-width:820px){.stories{grid-template-columns:minmax(0,1fr)}}
 
-/* WhatsApp float */
-.wa-float{position:fixed;bottom:26px;right:26px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:200;transition:transform .2s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float svg{width:30px;height:30px;fill:#fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.step{padding:0 18px 0 0;position:relative}
+.step .dot{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin-bottom:16px;position:relative;z-index:1}
+.step .dot svg{width:22px;height:22px}
+.step::after{content:"";position:absolute;left:46px;right:0;top:22px;height:2px;background:var(--line)}
+.step:last-child::after{display:none}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}.step::after{display:none}}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+.faqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:760px){.faqgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--teal);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.contact .lead{color:#dfe5e0}
+.cards{display:grid;gap:12px}
+.cards a,.cards div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;text-decoration:none}
+.cards a:hover{background:rgba(255,255,255,.14)}
+.cards svg{width:26px;height:26px;flex:none}
+.cards small{display:block;color:#cdd6d0;font-size:13.5px}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--teal2);color:#c3ccc7;font-size:14px;padding:22px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+.draftbar{background:var(--todo);color:var(--todoink);font-size:14px;text-align:center;padding:8px 16px;font-family:"Noto Sans SC",sans-serif}
 </style>
 </head>
 <body>
 
+
 <nav>
-  <div class="nav-inner">
-    <div class="logo"><span class="lat">LAT</span><span class="academy">ACADEMY</span></div>
-    <div class="nav-links">
-      <a href="#services"><span class="en">Services</span><span class="zh-t">服务项目</span></a>
-      <a href="#consult"><span class="en">Free consultation</span><span class="zh-t">免费咨询</span></a>
-      <button class="lang-btn" onclick="toggleLang()"><span class="en">中文</span><span class="zh-t">EN</span></button>
-    </div>
+  <div class="in">
+    <a class="logo" href="#top">LAT <span>Academy</span></a>
+    <ul>
+      <li><a href="#tuition"><span class="en">Tuition</span><span class="zh">学科辅导</span></a></li>
+      <li><a href="#stocks"><span class="en">Stock course</span><span class="zh">美股课</span></a></li>
+      <li><a href="#abroad"><span class="en">Study abroad</span><span class="zh">留学规划</span></a></li>
+      <li><a href="#digital"><span class="en">Products</span><span class="zh">教育产品</span></a></li>
+      <li><a href="#about"><span class="en">Our team</span><span class="zh">师资团队</span></a></li>
+      <li><a href="#contact"><span class="en">Contact</span><span class="zh">联系我们</span></a></li>
+    </ul>
+    <button id="lang" type="button" aria-label="Switch language">中文</button>
+    <a class="btn p wa" href="#contact"><span class="en">WhatsApp us</span><span class="zh">WhatsApp 联系</span></a>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="container">
-    <h1 class="en">Learn smarter.<br><span class="gold">Go further.</span></h1>
-    <h1 class="zh-t">更聪明地学习<br><span class="gold">走得更远</span></h1>
-    <p class="en">AI courses &amp; consultation, STEM &amp; finance tuition, plus complete study-abroad planning — from Malaysia to the world, and the world to Malaysia.</p>
-    <p class="zh-t">AI 课程与咨询、STEM 理科与财商课程，并提供一站式留学规划 —— 从马来西亚走向世界，也让世界走进马来西亚。</p>
-    <div class="hero-badges">
-      <span class="badge"><span class="en">AI</span><span class="zh-t">AI 人工智能</span></span>
-      <span class="badge"><span class="en">Science 科普</span><span class="zh-t">科普</span></span>
-      <span class="badge"><span class="en">Finance 财经知识</span><span class="zh-t">财经知识</span></span>
-      <span class="badge"><span class="en">Study abroad 留学教育</span><span class="zh-t">留学教育</span></span>
+<header class="hero band" id="top">
+  <div class="in">
+    <div>
+      <h1><span class="en">One-on-one teaching, and a clear plan for what comes next.</span><span class="zh">一对一教学，陪你把下一步规划清楚。</span></h1>
+      <p class="lead"><span class="en">LAT Academy is an education academy in Malaysia with a team of tutors from leading universities. We teach O Level, A Level and university subjects one-on-one, run a beginner course on US stocks, and help students apply to universities abroad.</span><span class="zh">LAT Academy 是马来西亚的教育学院，师资团队都毕业于名校。我们一对一教 O Level、A Level 和大学科目，开美股入门课，也陪学生申请海外大学。</span></p>
+      <div class="row">
+        <a class="btn p wa" href="#contact"><span class="en">Book a free 30-min chat</span><span class="zh">预约免费 30 分钟咨询</span></a>
+        <a class="btn g" href="#tuition"><span class="en">See what we teach</span><span class="zh">看看我们教什么</span></a>
+      </div>
+      <ul class="facts">
+        <li><span class="en">All lessons online</span><span class="zh">全程线上上课</span></li>
+        <li>English · 中文 · BM</li>
+        <li><span class="en">SSM-registered business</span><span class="zh">SSM 注册商号</span></li>
+      </ul>
     </div>
-    <div class="cta-row">
-      <a class="btn btn-gold wa-link" href="#"><span class="en">Book a free consultation</span><span class="zh-t">预约免费咨询</span></a>
-      <a class="btn btn-outline" href="#services"><span class="en">Explore services</span><span class="zh-t">探索服务</span></a>
+    <div class="art">
+      <svg viewBox="0 0 640 480" role="img" aria-label="Illustration of a study desk by a window at sunset, with textbooks, a notebook showing a stock chart, a passport and a boarding pass">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c3b0"/><stop offset="1" stop-color="#f1e3d6"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ece4dc"/><stop offset="1" stop-color="#ddd2c6"/></linearGradient>
+          <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7a63"/><stop offset="1" stop-color="#7a5d4b"/></linearGradient>
+          <clipPath id="win"><rect x="70" y="44" width="300" height="236" rx="6"/></clipPath>
+        </defs>
+        <rect width="640" height="480" fill="url(#wall)"/>
+        <!-- window -->
+        <g clip-path="url(#win)">
+          <rect x="70" y="44" width="300" height="236" fill="url(#sky)"/>
+          <circle cx="250" cy="200" r="34" fill="#fbf1e6"/>
+          <path d="M70 230 Q150 200 230 222 T370 214 V280 H70Z" fill="#b9a093" opacity=".55"/>
+          <path d="M70 252 Q160 232 250 248 T370 242 V280 H70Z" fill="#8e8178" opacity=".7"/>
+          <!-- palms -->
+          <g fill="#4a5550">
+            <path d="M118 280 Q122 220 130 176 L134 176 Q128 222 126 280Z"/>
+            <path d="M131 178 q-34 -6 -52 10 q24 -4 50 -6z M131 178 q-8 -30 -34 -38 q20 14 32 38z M132 177 q30 -20 54 -12 q-28 0 -52 14z M132 177 q34 0 46 20 q-20 -12 -46 -18z M131 178 q2 -32 18 -46 q-8 20 -16 46z"/>
+            <path d="M318 280 Q314 232 306 200 L310 199 Q318 232 322 280Z"/>
+            <path d="M308 201 q-28 -10 -46 2 q22 -2 44 0z M308 201 q-4 -26 -24 -36 q16 14 22 36z M309 200 q26 -14 46 -6 q-24 0 -44 8z M309 200 q28 4 36 22 q-16 -12 -36 -20z"/>
+          </g>
+        </g>
+        <rect x="70" y="44" width="300" height="236" rx="6" fill="none" stroke="#fffaf1" stroke-width="10"/>
+        <rect x="216" y="44" width="8" height="236" fill="#fffaf1"/>
+        <rect x="56" y="278" width="328" height="14" rx="3" fill="#fffaf1"/>
+        <!-- sunlight on wall -->
+        <path d="M384 70 L560 120 L560 300 L384 290Z" fill="#fff4dc" opacity=".45"/>
+        <!-- shelf -->
+        <rect x="432" y="120" width="170" height="10" rx="2" fill="#7a5d4b"/>
+        <g>
+          <rect x="446" y="70" width="18" height="50" fill="#55655e"/>
+          <rect x="466" y="78" width="14" height="42" fill="#a65f4e"/>
+          <rect x="482" y="66" width="20" height="54" fill="#c4a46b"/>
+          <rect x="504" y="82" width="16" height="38" fill="#8fa39a"/>
+          <path d="M530 120 l14 -46 l16 5 l-14 45z" fill="#7d8aa0"/>
+        </g>
+        <!-- plant on shelf -->
+        <path d="M572 120 h22 l-3 -18 h-16z" fill="#b88a78"/>
+        <path d="M583 102 q-16 -18 -6 -34 q6 18 6 34z M583 102 q14 -22 6 -38 q-10 18 -6 38z M583 102 q-22 -4 -28 -16 q16 2 28 16z" fill="#7f9284"/>
+        <!-- desk -->
+        <rect x="0" y="330" width="640" height="150" fill="url(#desk)"/>
+        <rect x="0" y="330" width="640" height="10" fill="#b89478"/>
+        <!-- lamp -->
+        <g>
+          <ellipse cx="560" cy="336" rx="34" ry="8" fill="#3a2414" opacity=".35"/>
+          <rect x="540" y="326" width="40" height="10" rx="3" fill="#1d2b2a"/>
+          <path d="M558 328 L534 250 L540 248 L564 326Z" fill="#1d2b2a"/>
+          <path d="M534 252 L582 214 L586 220 L540 258Z" fill="#1d2b2a"/>
+          <path d="M572 206 l38 22 l-14 22 l-38 -22z" fill="#a65f4e"/>
+          <path d="M596 250 L560 340 L640 340 L640 300Z" fill="#fff3c7" opacity=".28"/>
+        </g>
+        <!-- book stack -->
+        <g>
+          <ellipse cx="128" cy="338" rx="96" ry="9" fill="#3a2414" opacity=".3"/>
+          <rect x="40" y="300" width="176" height="34" rx="3" fill="#55655e"/>
+          <rect x="40" y="300" width="176" height="6" fill="#6b7d75"/>
+          <rect x="204" y="302" width="10" height="30" fill="#f6efe3"/>
+          <text x="54" y="323" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#e9f3f1">IGCSE BIOLOGY</text>
+          <rect x="52" y="270" width="160" height="30" rx="3" fill="#c4a46b"/>
+          <rect x="200" y="272" width="10" height="26" fill="#f6efe3"/>
+          <text x="64" y="290" font-family="Outfit,sans-serif" font-size="12" font-weight="600" fill="#3b3020">SPM ACCOUNTING</text>
+          <rect x="46" y="244" width="152" height="26" rx="3" fill="#a65f4e"/>
+          <rect x="186" y="246" width="10" height="22" fill="#f6efe3"/>
+          <text x="58" y="262" font-family="Outfit,sans-serif" font-size="12" font-weight="600" fill="#fff">IELTS</text>
+        </g>
+        <!-- notebook with chart -->
+        <g transform="rotate(-4 330 400)">
+          <ellipse cx="335" cy="440" rx="130" ry="10" fill="#3a2414" opacity=".3"/>
+          <rect x="210" y="352" width="250" height="84" rx="4" fill="#fffdf8"/>
+          <rect x="334" y="352" width="2" height="84" fill="#d8cfbf"/>
+          <g stroke="#e8e0d2" stroke-width="1">
+            <path d="M220 372h104M220 386h104M220 400h104M220 414h104M346 372h104M346 386h104M346 400h104M346 414h104"/>
+          </g>
+          <path d="M224 418 L246 404 L262 410 L282 390 L298 396 L318 374" fill="none" stroke="#55655e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="318" cy="374" r="4" fill="#a65f4e"/>
+          <text x="350" y="370" font-family="Outfit,sans-serif" font-size="11" fill="#4b5b58">Revenue ↑</text>
+          <text x="350" y="388" font-family="Outfit,sans-serif" font-size="11" fill="#4b5b58">Margin</text>
+          <text x="350" y="406" font-family="Outfit,sans-serif" font-size="11" fill="#4b5b58">Debt / equity</text>
+          <path d="M420 384 l6 6 l10 -12" fill="none" stroke="#7f9284" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="300" y="430" width="70" height="6" rx="3" fill="#a65f4e" transform="rotate(-18 335 433)"/>
+        </g>
+        <!-- passport + boarding pass -->
+        <g transform="rotate(8 520 410)">
+          <ellipse cx="520" cy="440" rx="74" ry="8" fill="#3a2414" opacity=".3"/>
+          <rect x="452" y="378" width="140" height="56" rx="6" fill="#f6efe3"/>
+          <rect x="452" y="378" width="140" height="16" rx="6" fill="#55655e"/>
+          <rect x="452" y="388" width="140" height="6" fill="#55655e"/>
+          <text x="462" y="390" font-family="Outfit,sans-serif" font-size="9" fill="#fff" font-weight="600">BOARDING PASS</text>
+          <text x="462" y="418" font-family="Outfit,sans-serif" font-size="17" font-weight="700" fill="#14211f">KUL</text>
+          <text x="530" y="418" font-family="Outfit,sans-serif" font-size="17" font-weight="700" fill="#14211f">ZRH</text>
+          <path d="M504 412 h18 m-6 -5 l6 5 l-6 5" stroke="#a65f4e" stroke-width="2" fill="none"/>
+          <rect x="430" y="396" width="52" height="70" rx="5" fill="#7a4b4f" transform="rotate(-14 456 431)"/>
+          <circle cx="456" cy="428" r="12" fill="none" stroke="#d9b45a" stroke-width="2" transform="rotate(-14 456 431)"/>
+        </g>
+        <!-- mug -->
+        <g>
+          <ellipse cx="412" cy="338" rx="26" ry="6" fill="#3a2414" opacity=".3"/>
+          <rect x="392" y="296" width="38" height="42" rx="6" fill="#fffaf1"/>
+          <path d="M430 306 q16 2 14 14 q-2 10 -14 10" fill="none" stroke="#fffaf1" stroke-width="6"/>
+          <rect x="392" y="296" width="12" height="42" rx="6" fill="#e9dcc6"/>
+          <path d="M404 286 q-6 -8 2 -16 M416 288 q-6 -8 2 -16" stroke="#fffaf1" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+        </g>
+      </svg>
     </div>
   </div>
 </header>
 
-<section id="services">
-  <div class="container">
-    <div class="section-tag"><span class="en">Our services</span><span class="zh-t">服务项目</span></div>
-    <h2 class="en">Everything under one roof</h2>
-    <h2 class="zh-t">一站式教育服务</h2>
-    <p class="section-sub en">Five pillars, one goal: getting you further — in exams, in AI skills, in money, and in life abroad.</p>
-    <p class="section-sub zh-t">五大板块，一个目标：让你在考试、AI 技能、理财与留学路上走得更远。</p>
-    <div class="grid">
-      <div class="card">
-        <div class="card-toggle">＋</div>
-        <div class="icon">🤖</div>
-        <h3 class="en">AI courses &amp; consultation</h3><h3 class="zh-t">AI 课程与咨询</h3>
-        <div class="zh-sub en">AI 课程与咨询 · 学生与企业</div><div class="zh-sub zh-t">For students &amp; businesses</div>
-        <ul>
-          <li><span class="en">Hands-on AI tools training</span><span class="zh-t">AI 工具实战课程</span></li>
-          <li><span class="en">AI-powered study methods</span><span class="zh-t">AI 学习法与效率提升</span></li>
-          <li><span class="en">1-on-1 &amp; business consultation</span><span class="zh-t">个人与企业 AI 咨询</span></li>
-          <li><span class="en">Workflow automation setup</span><span class="zh-t">工作流自动化导入</span></li>
+<main>
+<section class="band" id="worries">
+  <div class="in">
+    <h2><span class="en">Does revision at home look like this?</span><span class="zh">孩子在家复习，是不是这样？</span></h2>
+    <div class="pairs">
+      <div class="bad"><h3><span class="en">What gets in the way</span><span class="zh">常见的卡关</span></h3><ul>
+        <li><span class="en">Not sure what to revise, or where to start.</span><span class="zh">不知道该复习什么、从哪里开始。</span></li>
+        <li><span class="en">Knows the content, but loses marks on how answers are written.</span><span class="zh">内容懂，但答题方式失分。</span></li>
+        <li><span class="en">Studies alone, with nobody to check the work.</span><span class="zh">一个人读，没人帮忙看作业。</span></li>
+      </ul></div>
+      <div class="good"><h3><span class="en">How LAT helps</span><span class="zh">LAT 怎么帮</span></h3><ul>
+        <li><span class="en">A plan customised to the syllabus, the level and the exam date.</span><span class="zh">按课纲、程度和考试日期量身定制计划。</span></li>
+        <li><span class="en">Lessons show how answers earn marks, not just what to know.</span><span class="zh">上课讲清楚怎么答才拿分，不只是背内容。</span></li>
+        <li><span class="en">A teacher who looks at the work and gives feedback.</span><span class="zh">老师看作业、给反馈。</span></li>
+      </ul></div>
+    </div>
+    <table class="cmp">
+      <thead><tr><th></th><th><span class="en">Studying alone</span><span class="zh">自己读</span></th><th><span class="en">With LAT</span><span class="zh">跟 LAT 学</span></th></tr></thead>
+      <tbody>
+        <tr><th><span class="en">Study plan</span><span class="zh">学习计划</span></th><td><span class="en">Worked out on your own</span><span class="zh">自己摸索</span></td><td><span class="en">Customised for you</span><span class="zh">量身定制</span></td></tr>
+        <tr><th><span class="en">Feedback</span><span class="zh">反馈</span></th><td><span class="en">None</span><span class="zh">没有</span></td><td><span class="en">From your teacher</span><span class="zh">老师直接给</span></td></tr>
+        <tr><th><span class="en">Answering for marks</span><span class="zh">答题拿分</span></th><td><span class="en">Trial and error</span><span class="zh">靠试错</span></td><td><span class="en">Taught in class</span><span class="zh">课上教</span></td></tr>
+        <tr><th><span class="en">Teachers</span><span class="zh">老师</span></th><td>—</td><td><span class="en">Leading-university graduates</span><span class="zh">名校毕业</span></td></tr>
+        <tr><th><span class="en">Time and place</span><span class="zh">时间地点</span></th><td>—</td><td><span class="en">Online, at times that suit you</span><span class="zh">线上，时间配合你</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="tuition">
+  <div class="in">
+
+    <div class="svc">
+      <div>
+        <div class="k"><span class="en">Tuition</span><span class="zh">学科辅导</span></div>
+        <h2><span class="en">Tuition at your child's own pace</span><span class="zh">一对一，按孩子的进度来</span></h2>
+        <p class="lead"><span class="en">Every lesson is one teacher and one student, and every course is customised. We find the gaps first, then build the plan around the student and the exam.</span><span class="zh">每堂课都是一位老师对一位学生，每门课都按学生量身定制。先找出卡住的地方，再围绕学生和考试排计划。</span></p>
+      </div>
+      <div>
+        <div class="levels">
+          <div><b>O Level</b><small>IGCSE · SPM</small><span><span class="en">All subjects</span><span class="zh">全科</span></span></div>
+          <div><b>A Level</b><small>&nbsp;</small><span><span class="en">All subjects</span><span class="zh">全科</span></span></div>
+          <div><b><span class="en">University</span><span class="zh">大学</span></b><small>&nbsp;</small><span><span class="en">Any subject</span><span class="zh">任何科目</span></span></div>
+        </div>
+        <ul class="chips"><li>IELTS</li></ul>
+        <ul class="pts">
+          <li><span class="en">Every course is customised to the student's syllabus, level and goals.</span><span class="zh">每门课都按学生的课程、程度和目标量身定制。</span></li>
+          <li><span class="en">Online, so you can join from anywhere, at a time that fits your week.</span><span class="zh">线上上课，在哪里都能上，时间配合你的作息。</span></li>
+          <li><span class="en">Your first lesson is a free trial, so you can see how we teach before you decide.</span><span class="zh">第一堂免费试听，先看看我们怎么教再决定。</span></li>
         </ul>
-        <div class="card-more">
-          <p class="en">From AI study skills for students to AI adoption for teams — practical courses and consultation, taught in plain language.</p>
-          <p class="zh-t">从学生的 AI 学习法到团队的 AI 落地应用，提供实战课程与一对一咨询，用最易懂的方式讲解。</p>
+      </div>
+    </div>
+
+    <div class="svc" id="stocks">
+      <div>
+        <div class="k"><span class="en">Stock course</span><span class="zh">美股入门课</span></div>
+        <h2><span class="en">US stocks for beginners, in eight lessons</span><span class="zh">美股入门，八堂课学会看懂一家公司</span></h2>
+        <p class="lead"><span class="en">Taught one-on-one by our founder Ian (老安), in English or Chinese. You learn how to read a company, not which stock to buy.</span><span class="zh">创办人老安一对一亲授，中英文都可以。教的是怎么看懂一家公司，不是报明牌。</span></p>
+      </div>
+      <div>
+        <ul class="pts">
+          <li><span class="en">Each class opens with the three major US indices and the week's market news.</span><span class="zh">每堂课先看美股三大指数和本周新闻。</span></li>
+          <li><span class="en">You learn to read a company's structure and its financial statements, step by step.</span><span class="zh">一步步学会看公司结构和财报。</span></li>
+          <li><span class="en">Lesson eight is a live analysis exam. Afterwards we build your own portfolio plan together.</span><span class="zh">第八堂是实时分析考试，考完一起设计你自己的投资组合计划。</span></li>
+        </ul>
+        <p><a class="btn g" href="#contact"><span class="en">Ask about fees and dates</span><span class="zh">询问费用和时间</span></a></p>
+        <p class="note"><span class="en">This course is education, not financial advice.</span><span class="zh">本课程为教育用途，不构成投资建议。</span></p>
+        <h3><span class="en">Watch Ian teach</span><span class="zh">看老安上课</span></h3>
+        <div class="vids">
+          <a class="vid" href="https://www.instagram.com/share/IsynWnAMD"><span class="cv v1"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(255,255,255,.18)" stroke="#fbfaf7" stroke-width="2"/><path d="M23 18l15 10-15 10z" fill="#fbfaf7"/></svg><b><span class="en">Rare earths</span><span class="zh">稀土</span></b></span><span class="cap"><span class="en">Watch on Instagram</span><span class="zh">在 Instagram 观看</span></span></a>
+          <a class="vid" href="https://www.instagram.com/share/JeNRxJ7RW"><span class="cv v2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(255,255,255,.18)" stroke="#fbfaf7" stroke-width="2"/><path d="M23 18l15 10-15 10z" fill="#fbfaf7"/></svg><b><span class="en">US Treasuries</span><span class="zh">国债</span></b></span><span class="cap"><span class="en">Watch on Instagram</span><span class="zh">在 Instagram 观看</span></span></a>
         </div>
       </div>
-      <div class="card">
-        <div class="card-toggle">＋</div>
-        <div class="icon">⚗</div>
-        <h3 class="en">STEM tuition</h3><h3 class="zh-t">STEM 理科补习</h3>
-        <div class="zh-sub en">STEM 理科补习 · 全科目</div><div class="zh-sub zh-t">All STEM subjects</div>
-        <ul>
-          <li><span class="en">Mathematics &amp; Add Maths</span><span class="zh-t">数学与高级数学</span></li>
-          <li><span class="en">Physics · Chemistry · Biology</span><span class="zh-t">物理 · 化学 · 生物</span></li>
-          <li><span class="en">Computer science</span><span class="zh-t">电脑科学</span></li>
-          <li><span class="en">O Level / SPM / IGCSE → university</span><span class="zh-t">O Level / SPM / IGCSE 至大学</span></li>
-        </ul>
-        <div class="card-more">
-          <p class="en">1-on-1 or small groups, online or in person. Tell us your subject and level — we'll arrange a free trial class.</p>
-          <p class="zh-t">一对一或小组教学，线上线下皆可。告诉我们你的科目与程度，即可安排免费试课。</p>
-        </div>
+    </div>
+
+    <div class="svc" id="abroad">
+      <div>
+        <div class="k"><span class="en">Study abroad</span><span class="zh">留学规划</span></div>
+        <h2><span class="en">Study abroad, guided by someone who has done it</span><span class="zh">留学规划，由过来人陪你走</span></h2>
+        <p class="lead"><span class="en">We guide each student one-on-one, from the first shortlist of universities to the day they leave.</span><span class="zh">从选校到出发，一对一陪学生走完每一步。</span></p>
       </div>
-      <div class="card">
-        <div class="card-toggle">＋</div>
-        <div class="icon">📈</div>
-        <h3 class="en">Finance &amp; investing</h3><h3 class="zh-t">财商与投资</h3>
-        <div class="zh-sub en">财商与股票课程</div><div class="zh-sub zh-t">Finance &amp; stock courses</div>
-        <ul>
-          <li><span class="en">Stock market fundamentals</span><span class="zh-t">股票市场基础</span></li>
-          <li><span class="en">Personal finance for students</span><span class="zh-t">学生理财规划</span></li>
-          <li><span class="en">Investing cohort courses</span><span class="zh-t">投资小班课程</span></li>
-          <li><span class="en">For pre-U &amp; university students</span><span class="zh-t">适合预科与大学生</span></li>
+      <div>
+        <ul class="pts">
+          <li><span class="en">Choosing a country, a university and a course that fit your grades and budget.</span><span class="zh">按成绩和预算选国家、学校和科系。</span></li>
+          <li><span class="en">Applications and personal statements, written in your own voice.</span><span class="zh">申请材料和个人陈述，用你自己的声音来写。</span></li>
+          <li><span class="en">Visas, documents and getting ready to leave.</span><span class="zh">签证、文件和出发前准备。</span></li>
         </ul>
-        <div class="card-more">
-          <p class="en">A 4-week cohort covering how markets work, portfolio basics and real case studies — built for students, taught in plain language.</p>
-          <p class="zh-t">为学生打造的四周投资课程，涵盖市场运作、投资组合基础与真实案例，用最易懂的方式讲解。</p>
-        </div>
+        <h3><span class="en">Where we help students go</span><span class="zh">服务地区</span></h3>
+        <ul class="chips">
+          <li><span class="en">Australia</span><span class="zh">澳洲</span></li><li><span class="en">Europe</span><span class="zh">欧洲</span></li><li><span class="en">And other continents</span><span class="zh">以及其他各大洲</span></li>
+        </ul>
+        <p class="note"><span class="en">We help with applications to universities around the world, wherever your plans take you.</span><span class="zh">世界各地的大学申请都可以帮，看你想去哪里。</span></p>
       </div>
-      <div class="card">
-        <div class="card-toggle">＋</div>
-        <div class="icon">✈</div>
-        <h3 class="en">Study abroad</h3><h3 class="zh-t">海外留学</h3>
-        <div class="zh-sub en">海外留学规划</div><div class="zh-sub zh-t">Overseas study planning</div>
-        <ul>
-          <li><span class="en">University &amp; course selection</span><span class="zh-t">选校与选课规划</span></li>
-          <li><span class="en">Application &amp; essays</span><span class="zh-t">申请与文书辅导</span></li>
-          <li><span class="en">Scholarship guidance</span><span class="zh-t">奖学金申请指导</span></li>
-          <li><span class="en">Visa &amp; pre-departure support</span><span class="zh-t">签证与行前准备</span></li>
+    </div>
+
+  </div>
+</section>
+
+<section class="digital band" id="digital">
+  <div class="in">
+    <div class="k" style="color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px"><span class="en">Education products</span><span class="zh">教育产品</span></div>
+    <h2><span class="en">Education products, coming soon</span><span class="zh">教育产品，即将推出</span></h2>
+    <p class="lead"><span class="en">Self-study materials from LAT Academy, so students can keep learning between lessons.</span><span class="zh">LAT Academy 的自学资料，让学生课后也能继续学。</span></p>
+    <div class="prods">
+      <article class="prod">
+        <div class="cover c1"><span>LAT Academy</span><b><span class="en">US Stocks</span><span class="zh">美股系列</span></b><small><span class="en">Digital products</span><span class="zh">数字产品</span></small></div>
+        <h3><span class="en">US stocks</span><span class="zh">美股系列</span></h3>
+        <p class="note"><span class="en">Self-study products built on our beginner US-stock course.</span><span class="zh">以美股入门课为基础的自学产品。</span></p>
+        <span class="soon"><span class="en">Coming soon</span><span class="zh">即将推出</span></span>
+      </article>
+      <article class="prod">
+        <div class="cover c4"><span>LAT Academy</span><b>IGCSE · A Level</b><small><span class="en">Notes and study materials</span><span class="zh">笔记与学习资料</span></small></div>
+        <h3><span class="en">IGCSE and A Level</span><span class="zh">IGCSE 与 A Level</span></h3>
+        <p class="note"><span class="en">Subject notes and study materials for IGCSE and A Level students.</span><span class="zh">给 IGCSE 和 A Level 学生的科目笔记与学习资料。</span></p>
+        <div class="peek"><span class="en">Look inside: sample pages from the notes will be shown here when they launch.</span><span class="zh">先看内页：笔记推出时，这里会放几页预览。</span></div>
+        <span class="soon"><span class="en">Coming soon</span><span class="zh">即将推出</span></span>
+      </article>
+    </div>
+    <a class="btn p" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20Please%20let%20me%20know%20when%20your%20education%20products%20launch."><span class="en">Tell me when they launch</span><span class="zh">上线时通知我</span></a>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="in">
+    <div class="k" style="color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px"><span class="en">Our team</span><span class="zh">师资团队</span></div>
+    <h2><span class="en">An academy built on its teachers</span><span class="zh">好学院，靠的是好老师</span></h2>
+    <p class="lead"><span class="en">Our tutors are graduates of leading universities. Each student is matched with the teacher who fits their subject and level best.</span><span class="zh">我们的老师都毕业于名校。每位学生会按科目和程度，配给最合适的老师。</span></p>
+
+    <img class="teamimg" src="img/team-online.jpg" width="1400" height="1056" loading="lazy" alt="A student taking an online one-to-one lesson at a desk by the window, with a laptop and notebooks">
+    <div class="tfacts">
+      <div><h3><span class="en">From leading universities</span><span class="zh">名校毕业</span></h3><p class="note"><span class="en">Every tutor on our team graduated from a well-regarded university.</span><span class="zh">团队里每位老师都毕业于知名大学。</span></p></div>
+      <div><h3><span class="en">Matched to each student</span><span class="zh">按学生配对</span></h3><p class="note"><span class="en">We pair students with the teacher whose subject and style fit them best.</span><span class="zh">按科目和教学风格，为学生找最合适的老师。</span></p></div>
+      <div><h3><span class="en">Guided by the academy</span><span class="zh">学院统一把关</span></h3><p class="note"><span class="en">Lesson plans and progress are followed up by LAT Academy, not left to chance.</span><span class="zh">教学计划和进度由 LAT Academy 统一跟进。</span></p></div>
+    </div>
+    <div class="founder">
+      <img class="fimg" src="img/ian-founder.jpg" width="128" height="128" alt="Portrait of Ian, founder of LAT Academy">
+      <div>
+        <h3><span class="en">Founded by Ian (老安)</span><span class="zh">创办人 · 老安 Ian</span></h3>
+        <p class="note"><span class="en">Ian founded LAT Academy in Malaysia in 2026 and teaches the US-stock course himself. A PhD candidate in catalysis research, he holds a Bachelor of Science majoring in organic chemistry and an Honours degree in catalytic chemistry, and is a member of the Royal Australian Chemical Institute.</span><span class="zh">老安在 2026 年于马来西亚创立 LAT Academy，并亲自教授美股课。他是催化研究方向的博士候选人，拥有理学学士（主修有机化学）和催化化学荣誉学位，也是澳大利亚皇家化学学会（RACI）会员。</span></p>
+        <ul class="chips sm">
+          <li><span class="en">PhD candidate, catalysis</span><span class="zh">催化研究博士候选人</span></li>
+          <li><span class="en">Published researcher</span><span class="zh">发表过化学研究</span></li>
+          <li><span class="en">Five years of academic scholarships</span><span class="zh">连续五年获奖学金</span></li>
+          <li>J.P. Morgan <span class="en">investment banking job simulation</span><span class="zh">投行模拟实务</span></li>
         </ul>
-        <div class="card-more">
-          <p class="en">From shortlisting universities to visa approval, we guide every step. Your first consultation is free.</p>
-          <p class="zh-t">从选校到签证获批，全程陪伴指导。首次咨询完全免费。</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-toggle">＋</div>
-        <div class="icon">🎓</div>
-        <h3 class="en">Study in Malaysia</h3><h3 class="zh-t">留学马来西亚</h3>
-        <div class="zh-sub en">留学马来西亚（国际学生）</div><div class="zh-sub zh-t">For international students</div>
-        <ul>
-          <li><span class="en">University &amp; college placement</span><span class="zh-t">大专院校申请</span></li>
-          <li><span class="en">EMGS &amp; student visa assistance</span><span class="zh-t">EMGS 与学生签证协助</span></li>
-          <li><span class="en">Accommodation &amp; settling in</span><span class="zh-t">住宿与落地安顿</span></li>
-          <li><span class="en">Ongoing local support</span><span class="zh-t">在马持续支援</span></li>
-        </ul>
-        <div class="card-more">
-          <p class="en">Full landing support for international students: admission, EMGS visa, airport pickup and accommodation.</p>
-          <p class="zh-t">为国际学生提供全方位落地支援：入学申请、EMGS 签证、机场接送与住宿安排。</p>
-        </div>
+        <details style="border:0;padding:10px 0 0"><summary style="font-size:15px"><span class="en">Full credentials</span><span class="zh">完整资历</span></summary>
+          <p style="margin-top:8px"><b><span class="en">Study</span><span class="zh">学历</span></b><br><span class="en">PhD candidate in catalysis research · Honours in catalytic chemistry · Bachelor of Science, major in organic chemistry</span><span class="zh">催化研究博士候选人 · 催化化学荣誉学位 · 理学学士（主修有机化学）</span></p>
+          <p><b><span class="en">Research and awards</span><span class="zh">研究与奖项</span></b><br><span class="en">Honours thesis: “Synthesis of Catalytically-Relevant First-Row Transition Metal Complexes” · Co-author of <a href="https://doi.org/10.24820/ark.5550190.p011.813">“Synthesis of 4-phenylthieno[2,3-c]quinolines via Suzuki–Miyaura cross-couplings”</a>, <i>ARKIVOC</i> (2022) · Professor Allan Canty Honours Scholarship in Chemistry (2020) · Dean’s Summer Research Scholarship (2019/20) · International Student Award (2017–2021) · Member, Royal Australian Chemical Institute</span><span class="zh">荣誉学位论文《Synthesis of Catalytically-Relevant First-Row Transition Metal Complexes》· 合著论文 <a href="https://doi.org/10.24820/ark.5550190.p011.813">《Synthesis of 4-phenylthieno[2,3-c]quinolines via Suzuki–Miyaura cross-couplings》</a>，刊于 <i>ARKIVOC</i>（2022）· Professor Allan Canty 化学荣誉奖学金（2020）· Dean’s 暑期研究奖学金（2019/20）· 国际学生奖（2017–2021）· 澳大利亚皇家化学学会会员</span></p>
+          <p><b><span class="en">Work experience</span><span class="zh">工作经历</span></b><br><span class="en">Work experience at ANSTO (Australian Nuclear Science and Technology Organisation) · Work experience at Intertek (oil and gas industry)</span><span class="zh">澳大利亚核科学与技术组织（ANSTO）工作经验 · Intertek（石油与天然气行业）工作经验</span></p>
+          <p><b><span class="en">Beyond science</span><span class="zh">化学以外</span></b><br><span class="en">J.P. Morgan Investment Banking Job Simulation · Most favourite app (Liver Baby), Gemini workshop hackathon by Google Developer Groups (GDG), 2026</span><span class="zh">J.P. Morgan 投资银行模拟实务 · Google Developer Groups（GDG）Gemini 工作坊 hackathon 2026 最受欢迎 App（Liver Baby）</span></p>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
-<section class="consult" id="consult">
-  <div class="container">
-    <span class="free"><span class="en">Free · 免费</span><span class="zh-t">免费咨询</span></span>
-    <h2 class="en">Book your free consultation</h2>
-    <h2 class="zh-t">预约免费咨询</h2>
-    <p class="section-sub en">Not sure where to start? Talk to us — about tuition, your study-abroad plans, or coming to Malaysia. No fees, no obligation.</p>
-    <p class="section-sub zh-t">不知从何开始？与我们聊聊 —— 无论是补习、留学规划，还是来马来西亚升学。完全免费，无任何附带条件。</p>
-    <div class="consult-points">
-      <span><b>30 min</b> <span class="en">personal session</span><span class="zh-t">一对一咨询</span></span>
-      <span><b>EN / 中文 / BM</b></span>
-      <span><span class="en"><b>Online</b> or in person</span><span class="zh-t"><b>线上</b>或线下</span></span>
+<section class="band" id="stories">
+  <div class="in">
+    <h2><span class="en">Where our students are now</span><span class="zh">学生的近况</span></h2>
+    <p class="lead"><span class="en">Our students are studying in different parts of the world. Tap a pin or a place to see where they are now. Names are kept private.</span><span class="zh">我们的学生正在世界各地读书。点地球上的标记或地点，就能看到他们的近况。不写名字。</span></p>
+    <div class="world">
+      <div class="globe" id="globe"><svg id="gsvg" role="img" aria-label="Globe with pins where LAT Academy students are studying"></svg></div>
+      <div>
+        <div class="places" id="places" role="tablist"></div>
+        <div class="wcard" id="wcard" aria-live="polite"></div>
+      </div>
     </div>
-    <div class="cta-row">
-      <a class="btn btn-gold wa-link" href="#"><span class="en">Chat on WhatsApp</span><span class="zh-t">WhatsApp 联系我们</span></a>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sand)" id="how">
+  <div class="in">
+    <h2><span class="en">How to get started</span><span class="zh">怎么开始</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12z"/></svg></div>
+        <h3><span class="en">Send us a WhatsApp</span><span class="zh">发 WhatsApp 给我们</span></h3>
+        <p class="note"><span class="en">Tell us the subject, level or plan you have in mind.</span><span class="zh">告诉我们科目、年级或你的计划。</span></p>
+      </div>
+      <div class="step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3><span class="en">Have a free 30-minute chat</span><span class="zh">免费聊 30 分钟</span></h3>
+        <p class="note"><span class="en">Online, in English, Chinese or BM. No fees and no obligation.</span><span class="zh">线上进行，英文、中文或马来文。不收费，没有压力。</span></p>
+      </div>
+      <div class="step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h11l5 5v9z"/><path d="M8 13l3 3 5-6"/></svg></div>
+        <h3><span class="en">Get your plan and start</span><span class="zh">拿到计划，开始上课</span></h3>
+        <p class="note"><span class="en">We suggest a schedule and you begin with a trial lesson.</span><span class="zh">我们给你建议的安排，先从试听课开始。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sage)" id="trust">
+  <div class="in">
+    <h2><span class="en">Why families choose LAT</span><span class="zh">为什么家长选择 LAT</span></h2>
+    <div class="trust">
+      <div><b><span class="en">Registered in Malaysia</span><span class="zh">马来西亚注册</span></b><span class="note"><span class="en">SSM-registered since 2026, no. 202603184342.</span><span class="zh">2026 年起在 SSM 注册，注册号 202603184342。</span></span></div>
+      <div><b><span class="en">8 years of teaching</span><span class="zh">教学 8 年</span></b><span class="note"><span class="en">We had been teaching for years before becoming a registered company.</span><span class="zh">成为正式公司之前，我们已经教了好几年。</span></span></div>
+      <div><b><span class="en">Students around the world</span><span class="zh">学生遍布各地</span></b><span class="note"><span class="en">From Malaysia to Hong Kong, Singapore, Australia, the UK and the US.</span><span class="zh">从马来西亚到香港、新加坡、澳洲、英国和美国。</span></span></div>
+      <div><b><span class="en">Every course customised</span><span class="zh">每门课都量身定制</span></b><span class="note"><span class="en">Built around each student, never one plan for everyone.</span><span class="zh">按每位学生来排，不是一套计划教所有人。</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in faqgrid">
+    <h2><span class="en">Common questions</span><span class="zh">常见问题</span></h2>
+    <div>
+      <details><summary><span class="en">Are lessons online?</span><span class="zh">是线上上课吗？</span></summary><p><span class="en">Yes. All lessons are online, so students can join from anywhere.</span><span class="zh">是的，全部线上上课，学生在哪里都能上。</span></p></details>
+      <details><summary><span class="en">Do you run group classes?</span><span class="zh">有开小组班吗？</span></summary><p><span class="en">No. Every lesson is one-on-one, so the pace follows the student.</span><span class="zh">没有，每堂课都是一对一，进度跟着学生走。</span></p></details>
+      <details><summary><span class="en">Who are the teachers?</span><span class="zh">老师是谁？</span></summary><p><span class="en">Graduates of leading universities, chosen by the academy.</span><span class="zh">都是名校毕业、经学院挑选的老师。</span></p></details>
+      <details><summary><span class="en">How much are lessons?</span><span class="zh">费用怎么算？</span></summary><p><span class="en">It depends on the subject and how often you study. Send us a WhatsApp and we'll explain the options.</span><span class="zh">按科目和上课频率而定。WhatsApp 问我们，会把方案说清楚。</span></p></details>
+      <details><summary><span class="en">Which languages do you teach in?</span><span class="zh">用什么语言上课？</span></summary><p><span class="en">English, Chinese and Bahasa Malaysia.</span><span class="zh">英文、中文和马来文。</span></p></details>
+      <details><summary><span class="en">Is the stock course financial advice?</span><span class="zh">美股课会推荐股票吗？</span></summary><p><span class="en">No. It teaches you how to read a company and its numbers so you can make your own decisions.</span><span class="zh">不会。课程教你看懂公司和数字，让你自己做判断。</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact band" id="contact">
+  <div class="in">
+    <div>
+      <h2><span class="en">Not sure where to start? Talk to us.</span><span class="zh">不知道从哪里开始？先跟我们聊聊。</span></h2>
+      <p class="lead"><span class="en">Send a message about tuition, the stock course or studying abroad. We usually reply on WhatsApp.</span><span class="zh">辅导、美股课或留学的问题都可以问，我们一般在 WhatsApp 回复。</span></p>
+      <a class="btn p" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I'd%20like%20to%20book%20a%20free%20consultation."><span class="en">Chat on WhatsApp</span><span class="zh">WhatsApp 聊聊</span></a>
+      <p class="note" style="color:#cdd6d0;margin-top:16px"><span class="en">Privacy: we use your details only to reply to you and arrange lessons, in line with Malaysia’s Personal Data Protection Act 2010 (PDPA).</span><span class="zh">隐私声明：你的资料只用来回复你和安排上课，并遵守马来西亚《2010 年个人资料保护法令》（PDPA）。</span></p>
+    </div>
+    <div class="cards">
+      <a href="https://wa.me/60167500010"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12z"/></svg><span><small>WhatsApp</small>+60 16-750 0010</span></a>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Email</small>latacademy.yt@gmail.com</span></div>
+      <a href="https://www.instagram.com/latacademy.my/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small>@latacademy.my</span></a>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small><span class="en">Office</span><span class="zh">办公室</span></small><span class="en">Kulai, Johor, Malaysia · lessons online</span><span class="zh">马来西亚柔佛古来 · 全程线上上课</span></span></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="container">
-    <div class="logo"><span class="lat">LAT</span><span class="academy">ACADEMY</span></div>
-    <p><span class="en">AI · Science · Finance · Study Abroad — Malaysia</span><span class="zh-t">AI · 科普 · 财经知识 · 留学教育 — 马来西亚</span></p>
-    <p style="margin-top:10px"><a href="https://www.instagram.com/latacademy.my/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:7px">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
-      @latacademy.my</a></p>
-    <p style="margin-top:8px">© 2026 LAT Academy. <span class="en">All rights reserved.</span><span class="zh-t">版权所有。</span></p>
+  <div class="in">
+    <span>© 2026 LAT Academy</span>
+    <span><span class="en">SSM registration</span><span class="zh">SSM 注册号</span> 202603184342 (003869746-X)</span>
   </div>
 </footer>
 
-<a class="wa-float wa-link" href="#" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.7 27l5.3-1.5c1.9 1 4 1.6 6 1.6 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.1.9.9-3-.2-.4c-1.1-1.6-1.6-3.5-1.6-5.5C6.4 9.5 10.7 5.3 16 5.3s9.6 4.3 9.6 9.6-4.3 9.7-9.6 9.7zm5.3-7.2c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
-</a>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
-var WHATSAPP_NUMBER = "60167500010";
-var WA_MESSAGE = "Hi LAT Academy! I'd like to book a free consultation. 您好，我想预约免费咨询。";
-document.querySelectorAll(".wa-link").forEach(function(a){
-  a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WA_MESSAGE);
-  a.target = "_blank"; a.rel = "noopener";
-});
-function toggleLang(){
-  document.body.classList.toggle("zh");
-  document.documentElement.lang = document.body.classList.contains("zh") ? "zh" : "en";
+{
+  const P=[
+    {id:'hk',lon:114.17,lat:22.32,en:'Hong Kong',zh:'香港',items:[['Students at the University of Hong Kong','有学生在香港大学就读'],['A student who has studied with LAT Academy for many years','一位跟着 LAT Academy 学习多年的学生']]},
+    {id:'my',lon:101.69,lat:3.14,en:'Malaysia',zh:'马来西亚',items:[['Students at universities in Malaysia','有学生在马来西亚的大学就读'],['A student studying nursing in Kuala Lumpur on a full scholarship','一位拿全额奖学金在吉隆坡读护理的学生']]},
+    {id:'sg',lon:103.82,lat:1.35,en:'Singapore',zh:'新加坡',items:[['Students at the Singapore Institute of Management (SIM), with student awards','有学生在新加坡管理学院（SIM）就读，并获得学生奖项']]},
+    {id:'bne',lon:153.03,lat:-27.47,en:'Brisbane',zh:'布里斯班',items:[['A student at the University of Queensland on a scholarship, with excellent results','一位拿奖学金在昆士兰大学读书的学生，成绩优异']]},
+    {id:'mel',lon:144.96,lat:-37.81,en:'Melbourne',zh:'墨尔本',items:[['A student doing a Master’s degree at the University of Melbourne','一位在墨尔本大学读硕士的学生']]},
+    {id:'tw',lon:121,lat:23.7,en:'Taiwan',zh:'台湾',items:[['We have students in Taiwan','我们也有在台湾的学生']]},
+    {id:'cn',lon:116.4,lat:39.9,en:'China',zh:'中国',items:[['We have students in China','我们也有在中国的学生']]},
+    {id:'uk',lon:-1.5,lat:52.5,en:'United Kingdom',zh:'英国',items:[['We have taught students in the UK','我们曾教过在英国的学生']]},
+    {id:'us',lon:-98,lat:39,en:'United States',zh:'美国',items:[['We also teach students in the United States','我们也有在美国的学生']]}
+  ];
+  const CAP={hk:['University of Hong Kong','香港大学'],my:['Nursing, Kuala Lumpur · Full scholarship','吉隆坡 · 护理 · 全额奖学金'],sg:['Singapore Institute of Management (SIM) · Student award','新加坡管理学院（SIM）· 学生奖项'],bne:['University of Queensland · Scholarship','昆士兰大学 · 奖学金得主'],mel:['University of Melbourne · Master’s','墨尔本大学 · 硕士']};
+  const box=document.getElementById('globe'),places=document.getElementById('places'),card=document.getElementById('wcard');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sel=P[0].id,rot=[-128,10,0],land=null,proj,path,svg;
+  const byId=id=>P.find(p=>p.id===id);
+  const draw=()=>{
+    if(!svg)return;
+    const w=box.clientWidth||320;
+    svg.attr('viewBox',`0 0 ${w} ${w}`);
+    proj.translate([w/2,w/2]).scale(w/2-4).rotate(rot);
+    svg.selectAll('*').remove();
+    svg.append('path').attr('class','sea').attr('d',path({type:'Sphere'}));
+    svg.append('path').attr('class','grat').attr('d',path(d3.geoGraticule10()));
+    if(land)svg.append('path').attr('class','land').attr('d',path(land));
+    const c=[-rot[0],-rot[1]];
+    [...P].sort((a,b)=>(a.id===sel)-(b.id===sel)).forEach(p=>{
+      if(d3.geoDistance([p.lon,p.lat],c)>1.5)return;
+      const [x,y]=proj([p.lon,p.lat]),on=p.id===sel;
+      const g=svg.append('g').attr('class','pin').attr('transform',`translate(${x},${y})`).on('click',e=>{e.stopPropagation();pick(p.id)});
+      if(on)g.append('circle').attr('class','halo').attr('r',17);
+      g.append('circle').attr('class','dot').attr('r',on?8:6);
+      g.append('title').text(p.en);
+    });
+  };
+  const render=()=>{
+    places.innerHTML=P.map(p=>`<button type="button" role="tab" aria-selected="${p.id===sel}" data-id="${p.id}"><span class="en">${p.en}</span><span class="zh">${p.zh}</span></button>`).join('');
+    const p=byId(sel);
+    card.innerHTML=`<div class="k"><span class="en">LAT students in</span><span class="zh">LAT 学生在</span></div><h3><span class="en">${p.en}</span><span class="zh">${p.zh}</span></h3>${CAP[p.id]?`<p style="margin:0;font-size:17px"><span class="en">${CAP[p.id][0]}</span><span class="zh">${CAP[p.id][1]}</span></p>`:''}`;
+  };
+  const pick=id=>{
+    sel=id;render();
+    if(!svg)return;
+    const p=byId(id),to=[-p.lon,Math.max(-50,Math.min(50,-p.lat)),0];
+    if(still){rot=to;draw();return}
+    const f=d3.interpolate(rot.slice(),to);
+    d3.transition().duration(700).tween('r',()=>t=>{rot=f(t);draw()});
+  };
+  places.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  render();
+  if(window.d3){
+    svg=d3.select('#gsvg');proj=d3.geoOrthographic().clipAngle(90);path=d3.geoPath(proj);
+    svg.call(d3.drag().on('drag',e=>{rot=[rot[0]+e.dx*.4,Math.max(-60,Math.min(60,rot[1]-e.dy*.4)),0];draw()}));
+    const ro=new ResizeObserver(draw);ro.observe(box);
+    draw();
+    fetch('data/land-110m.json').then(r=>r.json()).then(t=>{if(window.topojson){land=topojson.feature(t,t.objects.land);draw()}}).catch(()=>{});
+  }else box.hidden=true;
 }
-document.querySelectorAll("#services .card").forEach(function(c){
-  c.addEventListener("click", function(){ c.classList.toggle("open"); });
-});
-var cards = document.querySelectorAll(".card");
-var obs = new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting){
-      var i = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
-      e.target.style.transitionDelay = (i * 0.12) + "s";
-      e.target.classList.add("vis");
-      setTimeout(function(){ e.target.style.transitionDelay = ""; }, 900 + i * 120);
-      obs.unobserve(e.target);
-    }
-  });
-}, {threshold: 0.15});
-cards.forEach(function(c){ obs.observe(c); });
+</script>
+<script>
+{
+  const root=document.documentElement, btn=document.getElementById('lang');
+  const set=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-Hans':'en';btn.textContent=l==='zh'?'EN':'中文';try{localStorage.setItem('lat-lang',l)}catch(e){}};
+  let saved='en';try{saved=localStorage.getItem('lat-lang')||'en'}catch(e){}
+  set(saved);
+  btn.addEventListener('click',()=>set(root.dataset.l==='zh'?'en':'zh'));
+}
 </script>
 </body>
 </html>
