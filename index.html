@@ -154,6 +154,22 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
 .trust>div{background:var(--bg);border-radius:16px;padding:18px}
 .trust b{display:block;font-size:17px;margin-bottom:4px}
+.prods.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.prods.three{grid-template-columns:minmax(0,1fr)}}
+.c2{background:linear-gradient(160deg,#6f7f73 0 62%,#c4a46b 62% 100%)}
+.now{display:inline-block;margin:0 4px;font-size:13.5px;font-weight:600;color:#fff;background:var(--teal);border-radius:999px;padding:4px 12px}
+.prod details.list{border:0;padding:0 4px 12px}.prod details.list summary{font-size:15px}
+.prod details.list ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}.prod details.list li{margin:3px 0}
+.prod .dm{margin:4px 4px 12px;font-size:15px}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+.cheat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--sand);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.cheat h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 6px}.cheat p{margin:0;color:var(--soft);font-size:15.5px}
+.sheets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sheet{display:flex;flex-direction:column;gap:8px;justify-content:space-between;background:var(--bg);border-radius:14px;padding:12px 12px 12px;text-decoration:none;color:var(--ink);min-height:92px}
+.sheet b{font-size:16px}.sheet small{color:var(--acc);font-weight:600;font-size:13.5px}
+.sheet:hover{outline:2px solid var(--acc)}
+@media(max-width:900px){.cheat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{min-height:0}}
 .peek{margin:0 4px 12px;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft)}
 @media(max-width:700px){.pairs{grid-template-columns:minmax(0,1fr)}.cmp{font-size:14px}}
 .world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:22px}
@@ -382,6 +398,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   </div>
 </section>
 
+<section class="band" id="cheatsheets" style="padding-block:clamp(20px,3vw,40px)">
+  <div class="in"><div class="cheat">
+    <div><h2><span class="en">Free cheat sheets</span><span class="zh">免费重点整理</span></h2><p><span class="en">One page of key points per subject. Tap a subject and we'll send it to you on WhatsApp.</span><span class="zh">每科一页重点。点一科，我们用 WhatsApp 发给你。</span></p></div>
+    <div class="sheets"><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Biology%20cheat%20sheet."><b><span class="en">Biology</span><span class="zh">生物</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Chemistry%20cheat%20sheet."><b><span class="en">Chemistry</span><span class="zh">化学</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Physics%20cheat%20sheet."><b><span class="en">Physics</span><span class="zh">物理</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Maths%20cheat%20sheet."><b><span class="en">Maths</span><span class="zh">数学</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20English%20cheat%20sheet."><b><span class="en">English</span><span class="zh">英文</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a></div>
+  </div></div>
+</section>
+
 <section class="band" id="tuition">
   <div class="in">
 
@@ -420,7 +443,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
         </ul>
         <p><a class="btn g" href="#contact"><span class="en">Ask about fees and dates</span><span class="zh">询问费用和时间</span></a></p>
         <p class="note"><span class="en">This course is education, not financial advice.</span><span class="zh">本课程为教育用途，不构成投资建议。</span></p>
-        <h3><span class="en">Watch Ian teach</span><span class="zh">看老安上课</span></h3>
+        <h3><span class="en">Ian Education Videos</span><span class="zh">老安的美股知识影片</span></h3>
         <div class="vids">
           <a class="vid" href="https://www.instagram.com/share/IsynWnAMD"><span class="cv v1"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(255,255,255,.18)" stroke="#fbfaf7" stroke-width="2"/><path d="M23 18l15 10-15 10z" fill="#fbfaf7"/></svg><b><span class="en">Rare earths</span><span class="zh">稀土</span></b></span><span class="cap"><span class="en">Watch on Instagram</span><span class="zh">在 Instagram 观看</span></span></a>
           <a class="vid" href="https://www.instagram.com/share/JeNRxJ7RW"><span class="cv v2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(255,255,255,.18)" stroke="#fbfaf7" stroke-width="2"/><path d="M23 18l15 10-15 10z" fill="#fbfaf7"/></svg><b><span class="en">US Treasuries</span><span class="zh">国债</span></b></span><span class="cap"><span class="en">Watch on Instagram</span><span class="zh">在 Instagram 观看</span></span></a>
@@ -454,9 +477,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 <section class="digital band" id="digital">
   <div class="in">
     <div class="k" style="color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px"><span class="en">Education products</span><span class="zh">教育产品</span></div>
-    <h2><span class="en">Education products, coming soon</span><span class="zh">教育产品，即将推出</span></h2>
+    <h2><span class="en">Education products</span><span class="zh">教育产品</span></h2>
     <p class="lead"><span class="en">Self-study materials from LAT Academy, so students can keep learning between lessons.</span><span class="zh">LAT Academy 的自学资料，让学生课后也能继续学。</span></p>
-    <div class="prods">
+    <div class="prods three">
       <article class="prod">
         <div class="cover c1"><span>LAT Academy</span><b><span class="en">US Stocks</span><span class="zh">美股系列</span></b><small><span class="en">Digital products</span><span class="zh">数字产品</span></small></div>
         <h3><span class="en">US stocks</span><span class="zh">美股系列</span></h3>
@@ -464,14 +487,22 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
         <span class="soon"><span class="en">Coming soon</span><span class="zh">即将推出</span></span>
       </article>
       <article class="prod">
-        <div class="cover c4"><span>LAT Academy</span><b>IGCSE · A Level</b><small><span class="en">Notes and study materials</span><span class="zh">笔记与学习资料</span></small></div>
-        <h3><span class="en">IGCSE and A Level</span><span class="zh">IGCSE 与 A Level</span></h3>
-        <p class="note"><span class="en">Subject notes and study materials for IGCSE and A Level students.</span><span class="zh">给 IGCSE 和 A Level 学生的科目笔记与学习资料。</span></p>
-        <div class="peek"><span class="en">Look inside: sample pages from the notes will be shown here when they launch.</span><span class="zh">先看内页：笔记推出时，这里会放几页预览。</span></div>
+        <div class="cover c2"><span>LAT Academy</span><b>O Level</b><small><span class="en">Subject notes</span><span class="zh">科目笔记</span></small></div>
+        <h3><span class="en">O Level notes</span><span class="zh">O Level 笔记</span></h3>
+        <p class="note"><span class="en">Revision notes by subject, for Core and Extended.</span><span class="zh">按科目整理的复习笔记，分 Core 和 Extended。</span></p>
+        <details class="list"><summary><span class="en">See the notes available</span><span class="zh">查看已推出的笔记</span></summary><ul><li><span class="en">Biology: Core, Extended</span><span class="zh">生物：Core、Extended</span></li><li><span class="en">Chemistry: Core, Extended</span><span class="zh">化学：Core、Extended</span></li><li><span class="en">Physics: Core, Extended</span><span class="zh">物理：Core、Extended</span></li><li><span class="en">Mathematics: Core, Extended</span><span class="zh">数学：Core、Extended</span></li><li><span class="en">English: First Language, Second Language</span><span class="zh">英文：First Language、Second Language</span></li></ul></details>
+        <p class="dm"><span class="en">DM for more information.</span><span class="zh">想了解更多，WhatsApp 问我们。</span></p>
+        <span class="now"><span class="en">Available now</span><span class="zh">现已推出</span></span>
+        <p style="margin:14px 4px 0"><a class="btn p sm" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%27d%20like%20to%20get%20the%20O%20Level%20notes."><span class="en">Ask on WhatsApp</span><span class="zh">WhatsApp 询问</span></a></p>
+      </article>
+      <article class="prod">
+        <div class="cover c4"><span>LAT Academy</span><b>A Level</b><small><span class="en">Notes and study materials</span><span class="zh">笔记与学习资料</span></small></div>
+        <h3><span class="en">A Level notes</span><span class="zh">A Level 笔记</span></h3>
+        <p class="note"><span class="en">Subject notes and study materials for A Level students.</span><span class="zh">给 A Level 学生的科目笔记与学习资料。</span></p>
         <span class="soon"><span class="en">Coming soon</span><span class="zh">即将推出</span></span>
       </article>
     </div>
-    <a class="btn p" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20Please%20let%20me%20know%20when%20your%20education%20products%20launch."><span class="en">Tell me when they launch</span><span class="zh">上线时通知我</span></a>
+    <a class="btn p" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20Please%20let%20me%20know%20when%20your%20US-stock%20products%20and%20A%20Level%20notes%20launch."><span class="en">Tell me when the others launch</span><span class="zh">其他产品上线时通知我</span></a>
   </div>
 </section>
 
