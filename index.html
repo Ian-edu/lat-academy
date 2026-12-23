@@ -2,6 +2,7 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <title>Online IGCSE, A Level &amp; University Tuition | LAT Academy 一对一线上补习</title>
 <meta name="description" content="One-on-one online tuition for IGCSE, SPM, O Level, A Level and university subjects, in English, Chinese or BM, for students in Malaysia, Singapore and beyond. 一对一线上补习：IGCSE、O Level、A Level 和大学科目，中英文教学。">
 <link rel="canonical" href="https://lat-academy.com/">
@@ -19,7 +20,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Noto+Serif+SC:wght@500;600&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf7,#161a19);--ink:light-dark(#2b2f2d,#e8e6e1);--soft:light-dark(#66706b,#a7b0ab);
@@ -225,6 +226,135 @@ footer{background:var(--teal2);color:#c3ccc7;font-size:14px;padding:22px max(5vw
 footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 .draftbar{background:var(--todo);color:var(--todoink);font-size:14px;text-align:center;padding:8px 16px;font-family:"Noto Sans SC",sans-serif}
+
+/* ===== refined layer ===== */
+:root{--paper:light-dark(#f4f1eb,#1a1f1d);--serif:"Fraunces","Noto Serif SC",Georgia,serif;--r:10px}
+body{font-size:16.5px;letter-spacing:.003em}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.12}
+h1{font-size:clamp(36px,5.2vw,60px)}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:.45em}
+[data-l=zh] h1,[data-l=zh] h2{letter-spacing:.01em;line-height:1.25}
+h3{font-weight:600;letter-spacing:-.005em}
+.band{padding-block:clamp(56px,8vw,112px)}
+.lead{max-width:58ch;line-height:1.65}
+/* eyebrow labels */
+.k,.ey{display:flex!important;align-items:center;gap:12px;font-size:12.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)!important;margin-bottom:16px!important}
+.k::before,.ey::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+[data-l=zh] .k,[data-l=zh] .ey{letter-spacing:.2em}
+.wcard .k::before{display:none}
+/* buttons */
+.btn{border-radius:var(--r);font-weight:500;letter-spacing:.01em;min-height:50px;padding:0 24px}
+.btn.g{border-width:1.5px}
+nav .btn,#lang{border-radius:8px}
+/* nav */
+nav{background:var(--teal2)}
+.logo{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:0}
+.logo span{font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.06em;font-size:15px;text-transform:uppercase;opacity:.8;margin-left:4px}
+nav ul a{opacity:.8;letter-spacing:.02em}nav ul a:hover{text-decoration:none;opacity:1;box-shadow:0 1px 0 #e3c9a8}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#55655e 0%,#4d5c56 100%);padding-bottom:clamp(40px,6vw,72px)}
+.hero .lead{color:#e3e8e4;font-weight:300;font-size:clamp(17px,1.5vw,19.5px)}
+.hero .btn.g{color:#fff;border-color:rgba(255,255,255,.55)}
+.art{border-radius:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.proof{background:var(--teal2);color:#fff;padding-inline:max(5vw,16px)}
+.proof .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid rgba(255,255,255,.12)}
+.proof .in>div{padding:26px 22px;border-right:1px solid rgba(255,255,255,.12)}
+.proof b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1;color:#ecd9bf;margin-bottom:8px}
+.proof span{font-size:14px;color:#cdd6d0;letter-spacing:.02em}
+@media(max-width:760px){.proof .in{grid-template-columns:repeat(2,minmax(0,1fr))}.proof .in>div{border-bottom:1px solid rgba(255,255,255,.12);padding:20px 16px}}
+/* surfaces: fewer, calmer */
+.pairs>div,.tfacts>div,.trust>div,.founder,.wcard,.case,.prod,.levels>div{border-radius:var(--r)}
+.pairs .bad{background:transparent;border:1px solid var(--line)}
+.pairs .good{background:var(--teal2)}
+.pairs ul{list-style:none;padding:0}
+.pairs li{position:relative;padding-left:22px}.pairs li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:currentColor;opacity:.6}
+.cmp{font-size:15px}.cmp thead th{letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.cmp tbody th{font-weight:500}
+.chips li{background:transparent;border:1px solid var(--line);border-radius:6px}
+.levels>div{background:transparent;border:1px solid var(--line);padding:18px}
+.levels b{font-family:var(--serif);font-weight:500;font-size:22px}
+.levels span{font-size:14px;letter-spacing:.02em}
+.pts li::before{width:6px;height:6px;border-radius:50%;top:.62em;left:6px;box-shadow:none;background:var(--acc)}
+.svc{border-top-color:var(--line)}
+/* cheat sheets */
+.cheat{background:transparent;border:1px solid var(--line);border-radius:var(--r)}
+.cheat h2{font-size:clamp(24px,2.6vw,32px)}
+.sheet{background:var(--paper);border-radius:8px;border:1px solid transparent;transition:border-color .2s}
+.sheet:hover{outline:0;border-color:var(--acc)}
+.sheet b{font-family:var(--serif);font-weight:500;font-size:18px}
+.sheet small{font-weight:500;letter-spacing:.02em}
+/* products */
+.digital{background:var(--paper)}
+.prod{padding:12px 12px 22px;border:1px solid var(--line)}
+.cover{border-radius:6px;position:relative;padding:22px;aspect-ratio:3/2}
+.cover::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.35);border-radius:3px;pointer-events:none}
+.cover span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.cover b{font-family:var(--serif);font-weight:500;font-size:30px}
+.c1{background:#55655e}.c2{background:#8b9a8c}.c4{background:#a9705f}
+.prod h3{font-size:21px}
+.soon,.now{border-radius:6px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px}
+[data-l=zh] .soon,[data-l=zh] .now{letter-spacing:.12em}
+/* team */
+.about{background:var(--bg)}
+.teamimg{border-radius:var(--r);max-height:420px;filter:saturate(.9)}
+.tfacts>div{background:transparent;border-top:1px solid var(--ink);border-radius:0;padding:18px 2px 0}
+.tfacts h3{font-family:var(--serif);font-weight:500;font-size:22px}
+.founder{background:var(--paper);padding:24px 26px}
+.fimg{box-shadow:0 0 0 1px var(--line);width:120px;height:120px}
+.founder h3{font-family:var(--serif);font-weight:500;font-size:24px}
+/* videos */
+.vid{border-radius:var(--r);background:var(--paper)}
+.vid .cv b{font-family:var(--serif);font-weight:500}
+/* globe */
+#stories{background:var(--paper)}
+.places button{border-radius:8px;min-height:42px;font-size:14.5px}
+.wcard{background:var(--bg);border:1px solid var(--line);min-height:0}
+.wcard h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0}
+/* steps / trust */
+#how{background:var(--bg)!important;border-top:1px solid var(--line)}
+.step .dot{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.step h3{font-family:var(--serif);font-weight:500;font-size:22px}
+#trust{background:var(--teal2)!important;color:#fff}
+#trust .ey{color:#e3c9a8!important}
+.trust>div{background:transparent;border-top:1px solid rgba(255,255,255,.25);border-radius:0;padding:18px 2px 0}
+.trust b{font-family:var(--serif);font-weight:500;font-size:21px;color:#ecd9bf;margin-bottom:8px}
+#trust .note{color:#cdd6d0}
+/* faq */
+summary{font-weight:500;font-size:17px}
+details p{line-height:1.65}
+/* contact / footer */
+.contact h2{color:#fff}
+.cards a,.cards div{border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+footer{font-size:13px;letter-spacing:.02em}
+@media(prefers-reduced-motion:no-preference){.sheet,.btn,.vid{transition:background-color .2s,border-color .2s,color .2s}}
+
+/* nav v2: full links only on wide screens, menu button below */
+html{scroll-padding-top:80px}
+nav .in{gap:16px;min-height:68px;position:relative}
+nav ul{white-space:nowrap;gap:clamp(14px,1.6vw,24px)}
+nav ul .m{display:none}
+#menu{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:none;color:#fff;font:inherit;font-size:14.5px;cursor:pointer}
+#menu svg{width:20px;height:20px}
+#lang{min-height:44px;min-width:52px;white-space:nowrap}
+nav .btn.wa{white-space:nowrap}
+@media(max-width:1180px){
+ nav .in{min-height:60px;gap:10px}
+ .logo{margin-right:auto}
+ #menu{display:inline-flex}
+ nav .btn.wa{display:none}
+ nav ul{display:none;position:absolute;left:calc(-1 * max(5vw,16px));right:calc(-1 * max(5vw,16px));top:100%;margin:0;padding:6px max(5vw,16px) 18px;flex-direction:column;gap:0;background:var(--teal2);border-top:1px solid rgba(255,255,255,.12);box-shadow:0 18px 30px -18px rgba(0,0,0,.5);font-size:17px}
+ nav.open ul{display:flex}
+ nav ul li{border-bottom:1px solid rgba(255,255,255,.1)}
+ nav ul a{display:flex;align-items:center;min-height:52px;opacity:.92}
+ nav ul a:hover{box-shadow:none}
+ nav ul .m{display:block;border-bottom:0;padding-top:14px}
+ nav ul .m a{justify-content:center;min-height:50px;border-radius:var(--r);background:var(--acc);opacity:1;font-weight:500}
+ html{scroll-padding-top:72px}
+}
+@media(max-width:360px){.logo span{display:none}}
+.globe{touch-action:pan-y}
+@media(pointer:fine){.globe{touch-action:none}}
 </style>
 </head>
 <body>
@@ -233,15 +363,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 <nav>
   <div class="in">
     <a class="logo" href="#top">LAT <span>Academy</span></a>
-    <ul>
+    <ul id="navlinks">
       <li><a href="#tuition"><span class="en">Tuition</span><span class="zh">学科辅导</span></a></li>
       <li><a href="#stocks"><span class="en">Stock course</span><span class="zh">美股课</span></a></li>
       <li><a href="#abroad"><span class="en">Study abroad</span><span class="zh">留学规划</span></a></li>
       <li><a href="#digital"><span class="en">Products</span><span class="zh">教育产品</span></a></li>
       <li><a href="#about"><span class="en">Our team</span><span class="zh">师资团队</span></a></li>
       <li><a href="#contact"><span class="en">Contact</span><span class="zh">联系我们</span></a></li>
+      <li class="m"><a href="#contact"><span class="en">WhatsApp us</span><span class="zh">WhatsApp 联系</span></a></li>
     </ul>
     <button id="lang" type="button" aria-label="Switch language">中文</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="en">Menu</span><span class="zh">菜单</span></button>
     <a class="btn p wa" href="#contact"><span class="en">WhatsApp us</span><span class="zh">WhatsApp 联系</span></a>
   </div>
 </nav>
@@ -255,11 +387,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
         <a class="btn p wa" href="#contact"><span class="en">Book a free 30-min chat</span><span class="zh">预约免费 30 分钟咨询</span></a>
         <a class="btn g" href="#tuition"><span class="en">See what we teach</span><span class="zh">看看我们教什么</span></a>
       </div>
-      <ul class="facts">
-        <li><span class="en">All lessons online</span><span class="zh">全程线上上课</span></li>
-        <li>English · 中文 · BM</li>
-        <li><span class="en">SSM-registered business</span><span class="zh">SSM 注册商号</span></li>
-      </ul>
+
     </div>
     <div class="art">
       <svg viewBox="0 0 640 480" role="img" aria-label="Illustration of a study desk by a window at sunset, with textbooks, a notebook showing a stock chart, a passport and a boarding pass">
@@ -368,10 +496,18 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
     </div>
   </div>
 </header>
+<section class="proof" aria-label="LAT Academy at a glance"><div class="in">
+  <div><b>9</b><span><span class="en">years of teaching</span><span class="zh">年教学经验</span></span></div>
+  <div><b>9</b><span><span class="en">regions where our students are</span><span class="zh">个地区有我们的学生</span></span></div>
+  <div><b>1:1</b><span><span class="en">every lesson, all online</span><span class="zh">每堂课一对一，全线上</span></span></div>
+  <div><b>EN · 中 · BM</b><span><span class="en">teaching languages</span><span class="zh">授课语言</span></span></div>
+</div></section>
+
 
 <main>
 <section class="band" id="worries">
   <div class="in">
+    <div class="ey"><span class="en">For parents</span><span class="zh">写给家长</span></div>
     <h2><span class="en">Does revision at home look like this?</span><span class="zh">孩子在家复习，是不是这样？</span></h2>
     <div class="pairs">
       <div class="bad"><h3><span class="en">What gets in the way</span><span class="zh">常见的卡关</span></h3><ul>
@@ -400,7 +536,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="band" id="cheatsheets" style="padding-block:clamp(20px,3vw,40px)">
   <div class="in"><div class="cheat">
-    <div><h2><span class="en">Free cheat sheets</span><span class="zh">免费重点整理</span></h2><p><span class="en">One page of key points per subject. Tap a subject and we'll send it to you on WhatsApp.</span><span class="zh">每科一页重点。点一科，我们用 WhatsApp 发给你。</span></p></div>
+    <div><div class="ey"><span class="en">Free</span><span class="zh">免费</span></div>
+    <h2><span class="en">Free cheat sheets</span><span class="zh">免费重点整理</span></h2><p><span class="en">One page of key points per subject. Tap a subject and we'll send it to you on WhatsApp.</span><span class="zh">每科一页重点。点一科，我们用 WhatsApp 发给你。</span></p></div>
     <div class="sheets"><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Biology%20cheat%20sheet."><b><span class="en">Biology</span><span class="zh">生物</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Chemistry%20cheat%20sheet."><b><span class="en">Chemistry</span><span class="zh">化学</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Physics%20cheat%20sheet."><b><span class="en">Physics</span><span class="zh">物理</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20Maths%20cheat%20sheet."><b><span class="en">Maths</span><span class="zh">数学</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a><a class="sheet" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%20want%20the%20English%20cheat%20sheet."><b><span class="en">English</span><span class="zh">英文</span></b><small><span class="en">Get it free →</span><span class="zh">免费领取 →</span></small></a></div>
   </div></div>
 </section>
@@ -476,7 +613,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="digital band" id="digital">
   <div class="in">
-    <div class="k" style="color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px"><span class="en">Education products</span><span class="zh">教育产品</span></div>
+    <div class="k"><span class="en">Education products</span><span class="zh">教育产品</span></div>
     <h2><span class="en">Education products</span><span class="zh">教育产品</span></h2>
     <p class="lead"><span class="en">Self-study materials from LAT Academy, so students can keep learning between lessons.</span><span class="zh">LAT Academy 的自学资料，让学生课后也能继续学。</span></p>
     <div class="prods three">
@@ -489,8 +626,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
       <article class="prod">
         <div class="cover c2"><span>LAT Academy</span><b>O Level</b><small><span class="en">Subject notes</span><span class="zh">科目笔记</span></small></div>
         <h3><span class="en">O Level notes</span><span class="zh">O Level 笔记</span></h3>
-        <p class="note"><span class="en">Revision notes by subject, for Core and Extended.</span><span class="zh">按科目整理的复习笔记，分 Core 和 Extended。</span></p>
-        <details class="list"><summary><span class="en">See the notes available</span><span class="zh">查看已推出的笔记</span></summary><ul><li><span class="en">Biology: Core, Extended</span><span class="zh">生物：Core、Extended</span></li><li><span class="en">Chemistry: Core, Extended</span><span class="zh">化学：Core、Extended</span></li><li><span class="en">Physics: Core, Extended</span><span class="zh">物理：Core、Extended</span></li><li><span class="en">Mathematics: Core, Extended</span><span class="zh">数学：Core、Extended</span></li><li><span class="en">English: First Language, Second Language</span><span class="zh">英文：First Language、Second Language</span></li></ul></details>
+        <p class="note"><span class="en">Revision notes by subject, split into Core and Extended where the syllabus has both.</span><span class="zh">按科目整理的复习笔记，课纲有分的科目再分 Core 和 Extended。</span></p>
+        <details class="list"><summary><span class="en">See the notes available</span><span class="zh">查看已推出的笔记</span></summary><ul><li><span class="en">Biology: Core, Extended</span><span class="zh">生物：Core、Extended</span></li><li><span class="en">Chemistry: Core, Extended</span><span class="zh">化学：Core、Extended</span></li><li><span class="en">Physics: Core, Extended</span><span class="zh">物理：Core、Extended</span></li><li><span class="en">Mathematics: Core, Extended</span><span class="zh">数学：Core、Extended</span></li><li><span class="en">English: First Language, Second Language</span><span class="zh">英文：First Language、Second Language</span></li><li><span class="en">Economics</span><span class="zh">经济</span></li><li><span class="en">Accounting</span><span class="zh">会计</span></li><li><span class="en">Business</span><span class="zh">商业</span></li><li><span class="en">Additional Maths</span><span class="zh">附加数学</span></li></ul></details>
         <p class="dm"><span class="en">DM for more information.</span><span class="zh">想了解更多，WhatsApp 问我们。</span></p>
         <span class="now"><span class="en">Available now</span><span class="zh">现已推出</span></span>
         <p style="margin:14px 4px 0"><a class="btn p sm" href="https://wa.me/60167500010?text=Hi%20LAT%20Academy!%20I%27d%20like%20to%20get%20the%20O%20Level%20notes."><span class="en">Ask on WhatsApp</span><span class="zh">WhatsApp 询问</span></a></p>
@@ -508,7 +645,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="about band" id="about">
   <div class="in">
-    <div class="k" style="color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px"><span class="en">Our team</span><span class="zh">师资团队</span></div>
+    <div class="k"><span class="en">Our team</span><span class="zh">师资团队</span></div>
     <h2><span class="en">An academy built on its teachers</span><span class="zh">好学院，靠的是好老师</span></h2>
     <p class="lead"><span class="en">Our tutors are graduates of leading universities. Each student is matched with the teacher who fits their subject and level best.</span><span class="zh">我们的老师都毕业于名校。每位学生会按科目和程度，配给最合适的老师。</span></p>
 
@@ -542,6 +679,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="band" id="stories">
   <div class="in">
+    <div class="ey"><span class="en">Our students</span><span class="zh">我们的学生</span></div>
     <h2><span class="en">Where our students are now</span><span class="zh">学生的近况</span></h2>
     <p class="lead"><span class="en">Our students are studying in different parts of the world. Tap a pin or a place to explore.</span><span class="zh">我们的学生正在世界各地读书。点地球上的标记或地点看看。</span></p>
     <div class="world">
@@ -556,6 +694,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="band" style="background:var(--sand)" id="how">
   <div class="in">
+    <div class="ey"><span class="en">Getting started</span><span class="zh">如何开始</span></div>
     <h2><span class="en">How to get started</span><span class="zh">怎么开始</span></h2>
     <div class="steps">
       <div class="step">
@@ -579,10 +718,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="band" style="background:var(--sage)" id="trust">
   <div class="in">
+    <div class="ey"><span class="en">Why LAT</span><span class="zh">为什么是 LAT</span></div>
     <h2><span class="en">Why families choose LAT</span><span class="zh">为什么家长选择 LAT</span></h2>
     <div class="trust">
       <div><b><span class="en">Registered in Malaysia</span><span class="zh">马来西亚注册</span></b><span class="note"><span class="en">SSM-registered since 2026, no. 202603184342.</span><span class="zh">2026 年起在 SSM 注册，注册号 202603184342。</span></span></div>
-      <div><b><span class="en">8 years of teaching</span><span class="zh">教学 8 年</span></b><span class="note"><span class="en">We had been teaching for years before becoming a registered company.</span><span class="zh">成为正式公司之前，我们已经教了好几年。</span></span></div>
+      <div><b><span class="en">9 years of teaching</span><span class="zh">教学 9 年</span></b><span class="note"><span class="en">We had been teaching for years before becoming a registered company.</span><span class="zh">成为正式公司之前，我们已经教了好几年。</span></span></div>
       <div><b><span class="en">Students around the world</span><span class="zh">学生遍布各地</span></b><span class="note"><span class="en">From Malaysia to Hong Kong, Singapore, Australia, the UK and the US.</span><span class="zh">从马来西亚到香港、新加坡、澳洲、英国和美国。</span></span></div>
       <div><b><span class="en">Every course customised</span><span class="zh">每门课都量身定制</span></b><span class="note"><span class="en">Built around each student, never one plan for everyone.</span><span class="zh">按每位学生来排，不是一套计划教所有人。</span></span></div>
     </div>
@@ -591,6 +731,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <section class="band" id="faq">
   <div class="in faqgrid">
+    <div class="ey"><span class="en">FAQ</span><span class="zh">常见问题</span></div>
     <h2><span class="en">Common questions</span><span class="zh">常见问题</span></h2>
     <div>
       <details><summary><span class="en">What subjects do you teach?</span><span class="zh">教哪些科目？</span></summary><p><span class="en">O Level (IGCSE and SPM) and A Level, all subjects, plus any university subject and IELTS. Every course is customised to the student's syllabus, level and goals.</span><span class="zh">O Level（IGCSE、SPM）和 A Level 全科，大学任何科目，还有 IELTS。每门课都按学生的课纲、程度和目标定制。</span></p></details>
@@ -652,25 +793,29 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let sel=P[0].id,rot=[-128,10,0],land=null,proj,path,svg;
   const byId=id=>P.find(p=>p.id===id);
+  let gSea,gGrat,gLand,gPins,lastW=0;
+  const grat=window.d3?d3.geoGraticule10():null;
   const draw=()=>{
     if(!svg)return;
     const w=box.clientWidth||320;
-    svg.attr('viewBox',`0 0 ${w} ${w}`);
+    if(w!==lastW){svg.attr('viewBox',`0 0 ${w} ${w}`);lastW=w}
     proj.translate([w/2,w/2]).scale(w/2-4).rotate(rot);
-    svg.selectAll('*').remove();
-    svg.append('path').attr('class','sea').attr('d',path({type:'Sphere'}));
-    svg.append('path').attr('class','grat').attr('d',path(d3.geoGraticule10()));
-    if(land)svg.append('path').attr('class','land').attr('d',path(land));
+    if(!gSea){gSea=svg.append('path').attr('class','sea');gGrat=svg.append('path').attr('class','grat');gLand=svg.append('path').attr('class','land');gPins=svg.append('g')}
+    gSea.attr('d',path({type:'Sphere'}));
+    gGrat.attr('d',path(grat));
+    gLand.attr('d',land?path(land):null);
+    gPins.selectAll('*').remove();
     const c=[-rot[0],-rot[1]];
     [...P].sort((a,b)=>(a.id===sel)-(b.id===sel)).forEach(p=>{
       if(d3.geoDistance([p.lon,p.lat],c)>1.5)return;
       const [x,y]=proj([p.lon,p.lat]),on=p.id===sel;
-      const g=svg.append('g').attr('class','pin').attr('transform',`translate(${x},${y})`).on('click',e=>{e.stopPropagation();pick(p.id)});
+      const g=gPins.append('g').attr('class','pin').attr('transform',`translate(${x},${y})`).on('click',e=>{e.stopPropagation();pick(p.id)});
       if(on)g.append('circle').attr('class','halo').attr('r',17);
       g.append('circle').attr('class','dot').attr('r',on?8:6);
       g.append('title').text(p.en);
     });
   };
+  let raf=0;const drawSoon=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
   const render=()=>{
     places.innerHTML=P.map(p=>`<button type="button" role="tab" aria-selected="${p.id===sel}" data-id="${p.id}"><span class="en">${p.en}</span><span class="zh">${p.zh}</span></button>`).join('');
     const p=byId(sel);
@@ -688,8 +833,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   render();
   if(window.d3){
     svg=d3.select('#gsvg');proj=d3.geoOrthographic().clipAngle(90);path=d3.geoPath(proj);
-    svg.call(d3.drag().on('drag',e=>{rot=[rot[0]+e.dx*.4,Math.max(-60,Math.min(60,rot[1]-e.dy*.4)),0];draw()}));
-    const ro=new ResizeObserver(draw);ro.observe(box);
+    svg.call(d3.drag().filter(e=>!e.button&&!(e.type||'').startsWith('touch')).on('drag',e=>{rot=[rot[0]+e.dx*.4,Math.max(-60,Math.min(60,rot[1]-e.dy*.4)),0];drawSoon()}));
+    const ro=new ResizeObserver(drawSoon);ro.observe(box);
     draw();
     fetch('data/land-110m.json').then(r=>r.json()).then(t=>{if(window.topojson){land=topojson.feature(t,t.objects.land);draw()}}).catch(()=>{});
   }else box.hidden=true;
@@ -702,6 +847,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
   let saved='en';try{saved=localStorage.getItem('lat-lang')||'en'}catch(e){}
   set(saved);
   btn.addEventListener('click',()=>set(root.dataset.l==='zh'?'en':'zh'));
+  const nav=document.querySelector('nav'),mb=document.getElementById('menu');
+  const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',close));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
 }
 </script>
 </body>
