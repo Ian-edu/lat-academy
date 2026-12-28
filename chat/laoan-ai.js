@@ -205,7 +205,7 @@ const lang = () => root.dataset.l === 'zh' ? 'zh' : 'en';
 const TX = {
   en: { sub: 'Automatic assistant · LAT Academy', open: 'Ask 老安 AI a question', close: 'Close chat', ph: 'Type your question…', send: 'Send', subs: 'Subjects', log: 'Chat with 老安 AI', tease: 'Stuck on a question? Ask 老安 AI',
     hi: "Hi! I'm 老安 AI, LAT Academy's automatic assistant. I answer from prepared IGCSE, O Level and A Level questions and university entry pages, so I'm not 老安 in person.\n\nPick a subject, or just type your question.",
-    again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, maybe: "I don't have exactly this question. Did you mean one of these?", noq: 'None of these? Send us your question on WhatsApp.', which: 'That word comes up in more than one subject. Which one do you mean?',
+    again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, back: 'Here is the theory behind it:', maybe: "I don't have exactly this question. Did you mean one of these?", noq: 'None of these? Send us your question on WhatsApp.', which: 'That word comes up in more than one subject. Which one do you mean?',
     theory: "I don't have a ready answer to that exact question. Here is the theory behind it:", bg: "I don't have a ready answer to that exact question. Here is some background:", near: "I don't have a ready answer to that exact question. This is the closest one I have:", more: 'For more detail, ask us directly on WhatsApp.', still: 'Still not clear? Ask us on WhatsApp', wa: 'Ask on WhatsApp', rel: 'You might also want to ask:', all: n => `Show ${n} more`, wait: 'Getting the answers ready…',
     none: "I don't recognise that topic, so I won't guess. Send it to us on WhatsApp and we'll look at it, or pick a subject.", src: 'Source: Cambridge International', off: (d, y) => `Official page, checked ${d}${y === 'not stated' ? '' : ' · ' + y}`, sure: 'Requirements, fees and dates change every year. Check the official page again before you apply.', past: 'A date in this answer has already passed. Check the official page for the next intake.',
     uni: 'Which university or place? If yours is not here, ask us on WhatsApp.', gO: 'IGCSE and O Level', gA: 'A Level', gU: 'University and more', places: ['Singapore', 'Australia', 'Malaysia', 'Hong Kong'], thanks: "You're welcome. Good luck with your revision!",
@@ -214,7 +214,7 @@ const TX = {
     err: "The answers didn't load. Please check your connection and try again, or ask us on WhatsApp.", note: 'Your question stays on this page until you press WhatsApp. Check important answers with your teacher.', msg: (q, s) => `Hi LAT Academy! I asked 老安 AI on your website${s ? ` (${s})` : ''}: "${q}" Can you explain more?` },
   zh: { sub: 'LAT Academy 自动小助手', open: '问老安 AI', close: '关闭聊天', ph: '输入你的问题…', send: '发送', subs: '选科目', log: '和老安 AI 聊天', tease: '有题目不会？问老安 AI',
     hi: '你好！我是老安 AI，LAT Academy 的自动小助手。我用准备好的 IGCSE、O Level、A Level 和大学升学资料回答，不是老安本人。\n\n选一科，或直接输入问题。',
-    again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, maybe: '这一题我没有完全一样的答案。你想问的是不是这几题？', noq: '都不是的话，把你的问题用 WhatsApp 发给我们。', which: '这个词好几科都有，你问的是哪一科？',
+    again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, back: '先讲背后的理论：', maybe: '这一题我没有完全一样的答案。你想问的是不是这几题？', noq: '都不是的话，把你的问题用 WhatsApp 发给我们。', which: '这个词好几科都有，你问的是哪一科？',
     theory: '这一题我没有现成的答案，先讲背后的理论：', bg: '这一题我没有现成的答案，先给你一点背景：', near: '这一题我没有现成的答案，先看最接近的这一题：', more: '想知道更多详情，直接 WhatsApp 问我们。', still: '还是不懂？WhatsApp 问我们', wa: 'WhatsApp 问我们', rel: '你可能也想问：', all: n => `再看 ${n} 题`, wait: '正在准备答案…',
     none: '我认不出这个题目，不想乱猜。把问题用 WhatsApp 发给我们，我们帮你看；或先选一科。', src: '来源：Cambridge International', off: (d, y) => `官网资料，${d} 查${y === 'not stated' ? '' : ' · ' + y}`, sure: '入学要求、学费和日期每年都会变，申请前请再看一次官网。', past: '这个答案里有日期已经过了，下一次的日期请看官网。',
     uni: '你想问哪一间大学或哪个地区？这里没有的，可以用 WhatsApp 问我们。', gO: 'IGCSE 和 O Level', gA: 'A Level', gU: '升学和其他', places: ['新加坡', '澳大利亚', '马来西亚', '香港'], thanks: '不客气，复习加油！',
@@ -272,7 +272,7 @@ const topic = (T, asked) => say([tag(T), L === 'zh' ? T.t.tz : T.t.te, src(T.t),
 const theory = (T, asked) => say([tag(T), T.s.id === 'uni' ? TX[L].bg : TX[L].theory, el('p', 'th', L === 'zh' ? T.t.tz : T.t.te), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T)]);
 const near = (T, q, asked) => say([tag(T), TX[L].near, el('p', 'nq', L === 'zh' ? q.qz : q.qe), el('p', 'th', L === 'zh' ? q.az : q.ae), ...facts(q), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T, q)]);
 const maybe = (r, asked) => say([r.same && tag(r.T), TX[L].maybe, chips(r.opts.map(o => [(r.same ? '' : name(o.s) + ' · ') + (L === 'zh' ? o.q.qz : o.q.qe), () => { subj = o.s.id; const m = mine(L === 'zh' ? o.q.qz : o.q.qe); answer(o, o.q); scroll(m); }])),
-  ...(r.same && r.T.s.id !== 'uni' ? [TX[L].theory, el('p', 'th', L === 'zh' ? r.T.t.tz : r.T.t.te), src(r.T.t)] : []), TX[L].noq, wa(asked, r.same ? name(r.T.s) : '', 'wab', TX[L].wa)]);
+  ...(r.same && r.T.s.id !== 'uni' ? [TX[L].back, el('p', 'th', L === 'zh' ? r.T.t.tz : r.T.t.te), src(r.T.t)] : []), TX[L].noq, wa(asked, r.same ? name(r.T.s) : '', 'wab', TX[L].wa)]);
 function reply(q) {
   const r = E.ask(q, subj), T = TX[L];
   if (r.T && (r.kind !== 'maybe' || r.same)) { subj = /^(lat|exam)$/.test(r.T.s.id) ? subj : r.T.s.id; }
