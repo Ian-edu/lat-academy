@@ -76,7 +76,9 @@ function makeEngine(KB, T2S, GLOSS) {
   const sum = (it, f) => { let t = 0; for (const x of it) t += f(x); return t; };
   const allw = new Set(qas.flatMap(a => [...a.all]).concat(topics.flatMap(T => toks(T.t.te + ' ' + T.t.tz))));
   const NAMES = [['addm', /add(itional)?\.? ?math|附加数学|0606|4037/], ['math', /math|数学|0580/], ['uni', /^(升学|大学|留学|申请大学|university|universities|uni|college|study abroad|apply to university)$/], ['bio', /biology|\bbio\b|生物|0610/], ['chem', /chemistry|\bchem\b|化学|0620/], ['phys', /physics|物理|0625/], ['econ', /economics|\becon\b|经济学|^经济$|2281/], ['acc', /accounting|\baccounts\b|会计|7707|0452/], ['bus', /^business$|business studies|igcse business|o level business|商科|^商业$|商业(科|这科)|7081/], ['fle', /first language|第一语言|0500/], ['esl', /second language|\besl\b|第二语言|051[01]/]];
-  const PLACE = [/singapore|新加坡|狮城/, /australia|澳洲|澳大利亚/, /malaysia|马来西亚|大马/, /hong ?kong|\bhk\b|香港/], ALC = EN.get('a level'), at = n => Math.ceil(n / 10);
+  const PLACE = [/singapore|新加坡|狮城/, /australia|澳洲|澳大利亚|\b(sydney|melbourne|brisbane|perth|canberra|adelaide)\b|悉尼|雪梨|墨尔本|布里斯班/, /malaysia|马来西亚|大马/, /hong ?kong|\bhk\b|香港/], ALC = EN.get('a level'), at = n => Math.ceil(n / 10);
+  const ASPECT = [/deadline|\bclos(e|es|ing)\b|\bdue\b|last (day|date)|cut.?off date|\bwhen\b|application (date|period)|\bdates?\b|截止|什么时候|几时|何时|几月|申请(时间|日期)|开放申请/, /how (do|can|to|should|does)\b.*\bappl|application (process|steps?)|\bapply online|(怎么|怎样|如何|点样)(去)?申请|申请(流程|步骤|方法|方式)/, /application fee|申请费/, /tuition|\bfees?\b(?<!application fee)|\bcosts?\b|how much|expensive|学费|多少钱|费用|很贵|贵吗/, /ielts|toefl|english|雅思|托福|英语|英文/, /\buec\b|统考|独中/, /\bstpm\b/, /\ba[ -]?levels?\b/, /\bib\b|international baccalaureate|国际文凭/, /polytechnic|\bpoly\b|理工学院/, /gaokao|高考/, /hkdse|\bdse\b|文凭试/, /scholarship|奖学金/, /hostel|accommodation|dorm|住宿|宿舍/, /visa|student'?s? pass|签证|准证/];
+  const COURSES = [/medicin|medical|\bmbbs\b|doctor|医/, /\blaw\b|法律|法学/, /engineer|工程/, /nurs|护理/, /computer|computing|\bcs\b|计算机|电脑|资讯/, /business|commerce|商科|商学/, /account|会计/, /econom|经济/, /pharmac|药剂|药学/, /dent|牙/, /architect|建筑/, /psycholog|心理/, /(?<!computer )scien(?!ce and tech)|理科/, /\barts\b|文科|文学院/, /finance|banking|金融|银行/], COURSE = new RegExp(COURSES.map(r => r.source).join('|'), 'g');
   const AL = /\ba[ -]?levels?\b|\bas[ -]levels?\b|高级水准|高中/, ADV = /^a(bio|chem|phys|math|econ|acc|bus)$/, base = id => ADV.test(id) ? id.slice(1) : id;
   function ask(raw, subject) {
     const q = norm(raw), named = (NAMES.find(n => n[1].test(q)) || [])[0];
@@ -85,7 +87,11 @@ function makeEngine(KB, T2S, GLOSS) {
     if (/who are you|(are you|you are|you're) (a |an )?(real|human|robot|bot|ai|ian)|你是谁|你是(真人|机器人|老安|ai)|真人吗/.test(q)) return { kind: 'who' };
     if (/kill myself|suicid|want to die|hurt myself|self.?harm|自杀|想死|不想活|自残|伤害自己/.test(q)) return { kind: 'care' };
     const al = AL.test(q) && named !== 'uni' && KB.find(s => s.id === 'a' + named) ? 'a' + named : named;
+    if (/^(how (do|can|to|should)\b.*\bwrite|(怎么|怎样|如何)写|(英文|英语)?作文怎么写).{0,24}(essay|composition|作文|文章)?[?？]?$/.test(q) && /essay|composition|作文/.test(q) && toks(q.replace(/essays?|composition|write|english|good|better|英文|英语|作文|写/g, ' ')).length === 0) return { kind: 'choose', opts: [['fle', 6], ['fle', 7], ['esl', 4]].map(([s, n]) => topics.find(T => T.s.id === s && T.t.n === n)) };
+    const at1 = PLACE.findIndex(p => p.test(q)) + 1;
+    if (at1 && /living (cost|expense)|cost of living|living in|生活费|租房|rent/.test(q)) return { kind: 'none' };
     const r = find(raw, q, subject || al);
+    if (at1 && r.kind === 'none' && /visa|student'?s? pass|签证|准证/.test(q)) return { kind: 'topic', T: topics.find(x => x.s.id === 'uni' && x.t.n === [2, 12, 22, 32][at1 - 1]) };
     if (named && !subject && r.kind === 'none' && toks(raw).length <= 4) return { kind: 'subject', s: KB.find(s => s.id === al) };
     return r;
   }
@@ -94,9 +100,20 @@ function makeEngine(KB, T2S, GLOSS) {
     if (!subject && new Set(twins.map(a => base(a.T.s.id))).size > 1) return { kind: 'choose', opts: twins.map(a => a.T) };
     if (exact) return { kind: 'answer', T: exact.T, q: exact.q };
     const own = T => /^(lat|exam)$/.test(T.s.id);
-    const X = terms(raw), ql = X.rest, inst = [...X.ids.keys()].filter(c => INST.has(c)), place = PLACE.findIndex(p => p.test(q)) + 1,
+    const X = terms(raw), ql = X.rest, inst = [...terms(q.replace(/(怎么|怎样|如何)?申请(去)?/g, ' ')).ids.keys()].filter(c => INST.has(c)), place = PLACE.findIndex(p => p.test(q)) + 1,
       qc = [...X.ids.keys()].filter(c => (X.ids.get(c) > 1 || ql.length < 4) && (c !== ALC || inst.length)), qi = intent(q), nums = /\d/.test(q.replace(/\b(20\d\d|0[4-9]\d\d|0?51[01])\b/g, ''));
     const uniq = /大学|升学|留学|universit|\buni\b|ielts|雅思|visa|签证/.test(q);
+    // one university named: go by what is asked about it (dates, fees, English, which exam)
+    if (inst.length === 1) {
+      const T = topics.find(x => x.t === INST.get(inst[0])), has = (r, x) => r.test(x), sees = x => ASPECT.map(r => has(r, x)), want = sees(q), qt = a => norm(a.qe + ' ' + a.qz);
+      const course = (q.match(COURSE) || []).map(m => COURSES.findIndex(r => r.test(m))), fits = a => course.every(i => COURSES[i].test(norm(a.qe + a.qz + a.ae + a.az)));
+      if (want.some(Boolean)) {
+        const rank = f => T.t.q.map(a => { const g = sees(f(a)); return { a, hit: want.filter((v, i) => v && g[i]).length, more: g.filter((v, i) => v && !want[i]).length, fit: fits(a) }; }).filter(x => x.hit).sort((x, y) => y.hit - x.hit || y.fit - x.fit || x.more - y.more)[0];
+        const m = rank(qt); if (m) return { kind: m.hit === want.filter(Boolean).length && m.fit ? 'answer' : 'near', T, q: m.a };
+        const n = rank(a => norm(a.ae + ' ' + a.az)); return n ? { kind: 'near', T, q: n.a } : { kind: 'theory', T };
+      }
+      if (/requirement|entry|\benter\b|get in(to)?\b|grade|result|score|admission|qualif|要求|成绩|几分|分数|录取|入学|条件|门槛|考进|怎么进/.test(q) && !course.length) return { kind: 'topic', T };
+    }
     const Wc = sum(qc, ci), Wl = sum(ql, idf), zq = Z.test(q) ? 1 : 0;
     const adv = AL.test(q) || ADV.test(subject || '');
     const sub = T => own(T) ? 1 : T.s.id === 'uni' ? (subject === 'uni' ? 1.12 : inst.length ? 1.2 : uniq || place ? 1 : .6) * (inst.length ? (inst.some(c => INST.get(c) === T.t) ? 1 : .3) : place && at(T.t.n) !== place ? .3 : 1) : (subject ? (base(T.s.id) === base(subject) ? 1.12 : .88) : 1) * (ADV.test(T.s.id) ? (adv ? 1.1 : .94) : (adv ? .94 : 1)) * (inst.length ? .5 : 1);
@@ -166,7 +183,7 @@ const TX = {
   en: { sub: 'Automatic assistant · LAT Academy', open: 'Ask 老安 AI a question', close: 'Close chat', ph: 'Type your question…', send: 'Send', subs: 'Subjects', log: 'Chat with 老安 AI', tease: 'Stuck on a question? Ask 老安 AI',
     hi: "Hi! I'm 老安 AI, LAT Academy's automatic assistant. I answer from prepared IGCSE, O Level and A Level questions and university entry pages, so I'm not 老安 in person.\n\nPick a subject, or just type your question.",
     again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, which: 'That word comes up in more than one subject. Which one do you mean?',
-    theory: "I don't have a ready answer to that exact question. Here is the theory behind it:", near: "I don't have a ready answer to that exact question. This is the closest one I have:", more: 'For more detail, ask us directly on WhatsApp.', still: 'Still not clear? Ask us on WhatsApp', wa: 'Ask on WhatsApp', rel: 'You might also want to ask:', all: n => `Show ${n} more`, wait: 'Getting the answers ready…',
+    theory: "I don't have a ready answer to that exact question. Here is the theory behind it:", bg: "I don't have a ready answer to that exact question. Here is some background:", near: "I don't have a ready answer to that exact question. This is the closest one I have:", more: 'For more detail, ask us directly on WhatsApp.', still: 'Still not clear? Ask us on WhatsApp', wa: 'Ask on WhatsApp', rel: 'You might also want to ask:', all: n => `Show ${n} more`, wait: 'Getting the answers ready…',
     none: "I don't recognise that topic, so I won't guess. Send it to us on WhatsApp and we'll look at it, or pick a subject.", src: 'Source: Cambridge International', off: (d, y) => `Official page, checked ${d}${y === 'not stated' ? '' : ' · ' + y}`, sure: 'Requirements, fees and dates change every year. Check the official page again before you apply.', past: 'A date in this answer has already passed. Check the official page for the next intake.',
     uni: 'Which university or place? If yours is not here, ask us on WhatsApp.', gO: 'IGCSE and O Level', gA: 'A Level', gU: 'University and more', places: ['Singapore', 'Australia', 'Malaysia', 'Hong Kong'], thanks: "You're welcome. Good luck with your revision!",
     who: "I'm an automatic assistant, not a person. My answers were prepared by LAT Academy. To talk to a person, use WhatsApp.",
@@ -175,7 +192,7 @@ const TX = {
   zh: { sub: 'LAT Academy 自动小助手', open: '问老安 AI', close: '关闭聊天', ph: '输入你的问题…', send: '发送', subs: '选科目', log: '和老安 AI 聊天', tease: '有题目不会？问老安 AI',
     hi: '你好！我是老安 AI，LAT Academy 的自动小助手。我用准备好的 IGCSE、O Level、A Level 和大学升学资料回答，不是老安本人。\n\n选一科，或直接输入问题。',
     again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, which: '这个词好几科都有，你问的是哪一科？',
-    theory: '这一题我没有现成的答案，先讲背后的理论：', near: '这一题我没有现成的答案，先看最接近的这一题：', more: '想知道更多详情，直接 WhatsApp 问我们。', still: '还是不懂？WhatsApp 问我们', wa: 'WhatsApp 问我们', rel: '你可能也想问：', all: n => `再看 ${n} 题`, wait: '正在准备答案…',
+    theory: '这一题我没有现成的答案，先讲背后的理论：', bg: '这一题我没有现成的答案，先给你一点背景：', near: '这一题我没有现成的答案，先看最接近的这一题：', more: '想知道更多详情，直接 WhatsApp 问我们。', still: '还是不懂？WhatsApp 问我们', wa: 'WhatsApp 问我们', rel: '你可能也想问：', all: n => `再看 ${n} 题`, wait: '正在准备答案…',
     none: '我认不出这个题目，不想乱猜。把问题用 WhatsApp 发给我们，我们帮你看；或先选一科。', src: '来源：Cambridge International', off: (d, y) => `官网资料，${d} 查${y === 'not stated' ? '' : ' · ' + y}`, sure: '入学要求、学费和日期每年都会变，申请前请再看一次官网。', past: '这个答案里有日期已经过了，下一次的日期请看官网。',
     uni: '你想问哪一间大学或哪个地区？这里没有的，可以用 WhatsApp 问我们。', gO: 'IGCSE 和 O Level', gA: 'A Level', gU: '升学和其他', places: ['新加坡', '澳大利亚', '马来西亚', '香港'], thanks: '不客气，复习加油！',
     who: '我是自动小助手，不是真人。答案由 LAT Academy 事先准备。想和真人聊，请用 WhatsApp。',
@@ -229,7 +246,7 @@ const rel = (T, not, max = 4) => {
 const tag = T => el('span', 'tag', name(T.s) + ' · ' + (L === 'zh' ? T.t.zh : T.t.en));
 const answer = (T, q) => say([tag(T), L === 'zh' ? q.az : q.ae, ...facts(q), src(T.t), wa(L === 'zh' ? q.qz : q.qe, name(T.s), 'still', TX[L].still), rel(T, q)]);
 const topic = (T, asked) => say([tag(T), L === 'zh' ? T.t.tz : T.t.te, src(T.t), rel(T, null, 8), wa(asked, name(T.s), 'still', TX[L].still)]);
-const theory = (T, asked) => say([tag(T), TX[L].theory, el('p', 'th', L === 'zh' ? T.t.tz : T.t.te), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T)]);
+const theory = (T, asked) => say([tag(T), T.s.id === 'uni' ? TX[L].bg : TX[L].theory, el('p', 'th', L === 'zh' ? T.t.tz : T.t.te), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T)]);
 const near = (T, q, asked) => say([tag(T), TX[L].near, el('p', 'nq', L === 'zh' ? q.qz : q.qe), el('p', 'th', L === 'zh' ? q.az : q.ae), ...facts(q), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T, q)]);
 function reply(q) {
   const r = E.ask(q, subj), T = TX[L];
