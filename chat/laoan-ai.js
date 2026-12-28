@@ -63,7 +63,7 @@ function makeEngine(KB, T2S, GLOSS) {
   KB.forEach(s => s.t.forEach(t => {
     const T = { s, t }; topics.push(T);
     T.title = terms(t.en + ' ; ' + t.zh).every; T.head = new Set(T.title); t.k.forEach(k => terms(k).every.forEach(c => T.head.add(c)));
-    T.ids = new Set(T.head); terms(t.te + ' ; ' + t.tz).every.forEach(c => T.ids.add(c));
+    T.full = new Set([...t.k, ...t.en.split(/, | and |: /), ...t.zh.split(/、|与|和|：/)].map(k => EN.get(ek(norm(k))) ?? ZH.get(norm(k))).filter(x => x !== undefined)); T.lead = new Set([...terms(t.en).ids.keys(), ...terms(t.zh).ids.keys()]); T.ids = new Set(T.head); terms(t.te + ' ; ' + t.tz).every.forEach(c => T.ids.add(c));
     t.q.forEach(q => {
       const a = { T, q, i: intent(norm(q.qe + ' ' + q.qz)) };
       const form = (e, z) => { const x = terms(e), y = terms(z); return { l: [x.rest, y.rest], core: new Set([...x.ids.keys(), ...y.ids.keys()]), qc: new Set([...x.every, ...y.every]) }; };
@@ -136,16 +136,20 @@ function makeEngine(KB, T2S, GLOSS) {
     const stray = x => qc.length === 1 && ql.length > 2 && !(qi.some((v, i) => v && x.a.i[i]) && ql.length < 4) && x.lx < .1 && x.la < .15; // one shared word, nothing else in common
     const len = ql.length, alien = ql.filter(w => !allw.has(w)).length / Math.max(1, len), wantsDef = /^(what('s| is| are| does)|define|meaning of)\b|什么是|是什么|意思|定义/.test(q);
     const ts = !Wc ? [] : topics.map(T => ({ T, h: sum(qc, c => T.head.has(c) ? ci(c) : 0) / Wc, v: sum(qc, c => T.ids.has(c) ? ci(c) : 0) / Wc, n: sum(qc, c => T.title.has(c) ? ci(c) : 0) / Wc })).map(x => ({ ...x, s: (.6 * x.h + .2 * x.v + .2 * x.n) * sub(x.T) })).sort((x, y) => y.s - x.s);
-    const t = ts[0];
     // about university in general: ask which one
-    if (uniq && !inst.length && !place && qc.length && b && [b.a.T, t && t.T].some(T => T && T.s.id === 'uni')) return { kind: 'subject', s: KB.find(x => x.id === 'uni'), d: b };
+    if (uniq && !inst.length && !place && qc.length && b && [b.a.T, ts[0] && ts[0].T].some(T => T && T.s.id === 'uni')) return { kind: 'subject', s: KB.find(x => x.id === 'uni'), d: b };
     // one shared word in a sentence about something else
     if (b && qc.length === 1 && len > 1) { const m = qs.slice(0, 5).some(x => x.covQ >= .9 && (x.lx >= .15 || x.la >= .3)); if (!m && !(qi.some(Boolean) && len < 4 && qs.slice(0, 5).some(x => x.covQ >= .9 && qi.some((v, i) => v && x.a.i[i]))) && !(len < 3 && ts[0].n >= .99) && (alien > .3 || 1 / (1 + len * (zq ? .5 : 1)) < .3)) return { kind: 'none', d: b, off: 1 }; }
     // a bare term, or "what is X": the topic's own summary, unless a prepared answer defines X
+    if (ts.length && qc.length === 1) { // one bare term: the topic that owns it, the basic level first
+      const c = qc[0], own1 = x => (x.T.full.has(c) ? .3 : 0) + (x.T.lead.has(c) ? .15 : 0) + (!adv && !ADV.test(x.T.s.id) ? x.T.full.has(c) ? .3 : .1 : 0);
+      ts.forEach(x => { x.s1 = x.h >= .99 ? x.s + own1(x) * sub(x.T) : x.s - 1; }); if (ts.some(x => x.s1 > .3)) ts.sort((x, y) => y.s1 - x.s1);
+    }
+    const t = ts[0];
     if (t && t.h >= .99 && qc.length === 1 && !qi.some(Boolean) && !nums && len <= (wantsDef ? 1 : 0)) {
-      const def = qs.find(x => x.covQ >= .99 && x.rec >= .99 && x.s > .6 && /what (is|are|does)\b.*\b(mean)?|什么是|是什么|意思/.test(norm(x.a.q.qe + ' ' + x.a.q.qz)) && !x.a.i.some(Boolean) && !x.a.v[0].l[0].length);
+      const def = qs.find(x => x.a.v[0].core.has(qc[0]) && x.covQ >= .99 && x.rec >= .99 && x.s > .6 && /what (is|are|does)\b.*\b(mean)?|什么是|是什么|意思/.test(norm(x.a.q.qe + ' ' + x.a.q.qz)) && !x.a.i.some(Boolean) && !x.a.v[0].l[0].length);
       if (def && def.a.T.s === t.T.s) return { kind: 'answer', T: def.a.T, q: def.a.q, d: def };
-      const ss = [...new Map(ts.filter(x => x.s >= t.s * .97).map(x => [base(x.T.s.id), x.T]).reverse()).values()].reverse().filter((T, i, o) => o.length > 1);
+      const ss = [...new Map(ts.filter(x => (x.s1 ?? x.s) >= (t.s1 ?? t.s) * .97).map(x => [base(x.T.s.id), x.T]).reverse()).values()].reverse().filter((T, i, o) => o.length > 1);
       if (ss.length && !subject) return { kind: 'choose', opts: ss.slice(0, 4) };
       return { kind: 'topic', T: t.T, d: b };
     }
@@ -218,7 +222,7 @@ const name = s => L === 'zh' ? s.zh : s.en;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const label = () => { const T = TX[lang()]; fab.setAttribute('aria-label', T.open); $('.x').setAttribute('aria-label', T.close); $('.sub').textContent = T.sub; $('.subs').textContent = T.subs; inp.placeholder = T.ph; inp.setAttribute('aria-label', T.ph); $('form button').setAttribute('aria-label', T.send); $('.note').textContent = T.note; $('.tt').textContent = T.tease; panel.setAttribute('aria-label', T.log); log.setAttribute('aria-label', T.log); };
-const load = () => E ? Promise.resolve(E) : (loading = loading || fetch(BASE + 'kb.json?v=b0d4a805').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => E = makeEngine(d.kb, d.t2s, d.gloss)).catch(e => { loading = null; throw e; }));
+const load = () => E ? Promise.resolve(E) : (loading = loading || fetch(BASE + 'kb.json?v=c4ad7b3b').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => E = makeEngine(d.kb, d.t2s, d.gloss)).catch(e => { loading = null; throw e; }));
 const scroll = n => { const top = n.offsetTop - log.offsetTop - 10; log.scrollTop = Math.min(top, log.scrollHeight); };
 const say = parts => { const b = el('div', 'm bot'); parts.forEach(p => p && b.appendChild(typeof p === 'string' ? el('p', '', p) : p)); log.appendChild(b); return b; };
 const mine = t => { const b = el('div', 'm me', t); log.appendChild(b); return b; };
