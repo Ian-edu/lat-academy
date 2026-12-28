@@ -1,0 +1,225 @@
+/* 老安 AI chat box, LAT Academy · by 老安 Ian. Add to a page with: <script src="chat/laoan-ai.js" defer></script>
+   No account, no key, no cost. Answers live in kb.json next to this file. */
+(() => {
+if (document.getElementById('laoan-ai')) return;
+const BASE = document.currentScript.src.replace(/[^/]*$/, '');
+const CSS = ":host{all:initial;color-scheme:inherit;--c:light-dark(#fffdf9,#1d2322);--ink:light-dark(#2b2f2d,#eceae5);--soft:light-dark(#5f6963,#a9b2ad);--line:light-dark(#e2ddd6,#35403c);--bot:light-dark(#eef0eb,#28302e);--teal:#3f4c47;--me:#55655e;--acc:#a65f4e;color:var(--ink);font:16px/1.5 Outfit,\"Noto Sans SC\",system-ui,sans-serif}\n*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}\nbutton{font:inherit;color:inherit;cursor:pointer}p{margin:0}\n:focus-visible{outline:3px solid #d9b27a;outline-offset:2px}\n.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;width:62px;height:62px;padding:0;border:3px solid #fff;border-radius:50%;background:#e9d9cc;box-shadow:0 6px 20px rgba(30,40,36,.3);transition:transform .15s}\n.fab:hover{transform:scale(1.06)}.fab svg,.av svg{display:block;width:100%;height:100%}\n.tease{position:fixed;right:max(88px,calc(env(safe-area-inset-right) + 88px));bottom:max(24px,env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;max-width:min(270px,calc(100vw - 104px));background:var(--c);border:1px solid var(--line);border-radius:14px 14px 4px 14px;box-shadow:0 6px 20px rgba(30,40,36,.18)}\n.tease button{background:none;border:0;min-height:44px}.tt{padding:8px 4px 8px 14px;text-align:start;font-size:15px;line-height:1.35}.tx{width:40px;flex:none;font-size:20px;color:var(--soft)}\n.panel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);z-index:12;display:flex;flex-direction:column;width:390px;max-width:calc(100vw - 32px);height:min(620px,calc(100vh - 180px));background:var(--c);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,28,25,.32)}\nheader{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:var(--teal);color:#fff;flex:none}\nheader>div{flex:1}header b{display:block;font-size:17px;line-height:1.2}header small{display:block;font-size:13px;line-height:1.3;opacity:.85}.av{width:42px;height:42px;flex:none}\n.subs{background:none;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:0 12px;min-height:36px;font-size:14px;white-space:nowrap}.x{background:none;border:0;width:44px;height:44px;font-size:26px;line-height:1;flex:none}\n.log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:12px}\n.m{max-width:92%;border-radius:14px;padding:10px 13px;overflow-wrap:anywhere;flex:none}\n.bot{align-self:flex-start;background:var(--bot);border-end-start-radius:4px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}.pre{white-space:pre-line}\n.me{align-self:flex-end;background:var(--me);color:#fff;border-end-end-radius:4px}\n.tag{font-size:13px;color:var(--soft)}.th{border-inline-start:3px solid var(--acc);padding-inline-start:10px}.k{font-size:14px;color:var(--soft);margin-bottom:6px}\n.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{min-height:40px;padding:6px 13px;border:1px solid light-dark(#b9c2bb,#4c5a54);border-radius:12px;background:var(--c);font-size:15px;line-height:1.3;text-align:start}.chips button:hover{border-color:var(--acc)}\n.wab{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}\n.still,.src{color:inherit;font-size:14.5px;text-underline-offset:3px;padding-block:4px}\nform{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--line);flex:none}\ninput{flex:1;height:46px;border:1px solid light-dark(#b9c2bb,#4c5a54);border-radius:99px;padding:0 16px;font:inherit;font-size:16px;background:transparent;color:inherit}input::placeholder{color:var(--soft);opacity:1}\nform button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}form svg{width:20px;height:20px}\n.note{font-size:13px;line-height:1.35;color:var(--soft);padding:0 16px 10px;flex:none}\n@media(max-width:600px){.fab{width:56px;height:56px}.tease{right:80px;bottom:max(20px,env(safe-area-inset-bottom))}\n:host(.on) .fab{display:none}\n.panel{inset-inline:8px;right:8px;width:auto;max-width:none;bottom:calc(8px + max(var(--kb,0px),env(safe-area-inset-bottom)));height:min(640px,calc(var(--vh,100vh) - 84px))}}\n@media(prefers-reduced-motion:reduce){.fab{transition:none}}\n\n.nq{font-weight:700}\n";
+const FACE = "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"50\" fill=\"#e9d9cc\"/><clipPath id=\"lc\"><circle cx=\"50\" cy=\"50\" r=\"50\"/></clipPath><g clip-path=\"url(#lc)\"><path d=\"M12 104c0-17 13-25 27-27h22c14 2 27 10 27 27z\" fill=\"#5f7686\"/><path d=\"M39 76l11 13 11-13-3-6H42z\" fill=\"#fffdf9\"/><path d=\"M47 84h6l2 5-3 15h-4l-3-15z\" fill=\"#2f4256\"/><path d=\"M39 76l-6 4 11 15 6-6zM61 76l6 4-11 15-6-6z\" fill=\"#4c6170\"/><path d=\"M42 64h16v9c0 4-4 7-8 7s-8-3-8-7z\" fill=\"#e6bd9f\"/><ellipse cx=\"24.5\" cy=\"50\" rx=\"4.5\" ry=\"6\" fill=\"#eec7aa\"/><ellipse cx=\"75.5\" cy=\"50\" rx=\"4.5\" ry=\"6\" fill=\"#eec7aa\"/><path d=\"M25 42c0-17 11-25 25-25s25 8 25 25v7c0 14-11 25-25 25S25 63 25 49z\" fill=\"#f4d3ba\"/><path d=\"M24 47c-4-13-2-25 6-31 7-8 20-11 31-7 12 1 19 13 15.500 38-1.500-6-3-10-5.500-13-1-4-4-8-8-10-7 5-17 8-28 8-5 3-8 8-11 15z\" fill=\"#2b2624\"/><path d=\"M35 25c8-2 20-4 27-12-3 9-13 14-27 12zM31 20c6-6 13-8 20-8-7 2-14 5-20 8z\" fill=\"#4a403c\"/><path d=\"M31 41.500c3-2.600 8-2.800 11-1M58 40.500c3-1.800 8-1.600 11 1\" stroke=\"#2b2624\" stroke-width=\"2.600\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"37\" cy=\"51\" r=\"9.500\" fill=\"#fff\" fill-opacity=\".18\" stroke=\"#221e1c\" stroke-width=\"2.600\"/><circle cx=\"63\" cy=\"51\" r=\"9.500\" fill=\"#fff\" fill-opacity=\".18\" stroke=\"#221e1c\" stroke-width=\"2.600\"/><path d=\"M46.500 50c2-2 5-2 7 0M27.500 49.500l-3-1M72.500 49.500l3-1\" stroke=\"#221e1c\" stroke-width=\"2.600\" stroke-linecap=\"round\" fill=\"none\"/><g class=\"eyes\"><circle cx=\"37.500\" cy=\"51.500\" r=\"3.400\" fill=\"#221e1c\"/><circle cx=\"62.500\" cy=\"51.500\" r=\"3.400\" fill=\"#221e1c\"/><circle cx=\"38.600\" cy=\"50.300\" r=\"1\" fill=\"#fff\"/><circle cx=\"63.600\" cy=\"50.300\" r=\"1\" fill=\"#fff\"/></g><path d=\"M50 54v4c0 1.500-2 1.500-2.500 1.200\" stroke=\"#d9a583\" stroke-width=\"1.800\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"32\" cy=\"62\" rx=\"4\" ry=\"2.300\" fill=\"#eea58f\" opacity=\".5\"/><ellipse cx=\"68\" cy=\"62\" rx=\"4\" ry=\"2.300\" fill=\"#eea58f\" opacity=\".5\"/><path d=\"M43 64.500c4 4.500 10 4.500 14 0\" stroke=\"#9c4b3f\" stroke-width=\"2.400\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>", FACE2 = FACE.replace(/lc(?=[")])/g, 'lc2');
+const SEND = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>";
+/* 老安 AI answer engine: matches a question to the prepared answers. Runs in the page, sends nothing anywhere. */
+function makeEngine(KB, T2S, GLOSS) {
+  const simp = s => s.replace(/[\u3400-\u9fff]/g, c => T2S[c] || c);
+  const norm = s => simp(String(s).normalize('NFKC').toLowerCase()).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  const STOP = new Set('a an the is are was were be been do does did what whats how why when which who where can could should would will i me my you your we to of in on for and or it its this that these those please help explain tell about with from as at by if not so mean means meaning difference between define definition describe give need know understand question vs than have has get got there their they any some use used find work out calculate happen happens one same say biology chemistry physics maths math mathematics accounting economics business igcse level subject student students question questions'.split(' '));
+  const ZSTOP = /请问|什么是|是什么|什么|怎么样|怎么|怎样|如何|为什么|为何|哪里|哪个|哪些|多少|可以|能不能|帮我|解释|一下|老师|我想问|想问|有什么|不同|区别|分别|的|了|吗|呢|啊|吧|和|与|跟|是|有|会|要|我|你|在/g;
+  const SYN = { temp: 'temperature', eq: 'equation', formulae: 'formula', formulas: 'formula', calc: 'calculate', diff: 'difference' };
+  const stem = w => { w = SYN[w] || w; if (w.length < 5) return w; w = w.replace(/ies$/, 'y').replace(/sses$/, 'ss').replace(/([^su])s$/, '$1'); if (w.length > 6) w = w.replace(/(ing|ed)$/, ''); return w.length > 4 ? w.replace(/e$/, '') : w; };
+  const toks = s => {
+    s = norm(s); const out = [];
+    for (const w of s.match(/[a-z][a-z0-9'+-]*|[0-9]{4}/g) || []) if (!STOP.has(w)) out.push(stem(w));
+    for (const z of s.replace(ZSTOP, ' ').match(/[\u3400-\u9fff]+/g) || []) { if (z.length === 1) out.push(z); for (let i = 0; i < z.length - 1; i++) out.push(z.slice(i, i + 2)); }
+    return [...new Set(out)];
+  };
+  /* concepts: every subject term, with its English and Chinese names, becomes one id, so 有丝分裂 matches mitosis */
+  const Z = /[\u3400-\u9fff]/, words = s => s.match(/[a-z0-9]+|[α-ω]/g) || [], ek = s => words(s).map(w => w.length < 4 ? w : stem(w)).join(' ');
+  const EN = new Map(), ZH = new Map(), own = new Map(); let nc = 0, zmax = 2;
+  const add = (term, id) => {
+    const t = norm(term); if (!t) return;
+    if (Z.test(t)) { const m = /^[\u3400-\u9fff0-9a-z]+$/.test(t) ? t : t.replace(/[^\u3400-\u9fff0-9a-z]/g, ''); if (!ZH.has(m)) ZH.set(m, id); zmax = Math.max(zmax, m.length); }
+    else { const k = ek(t); if ((k.length > 1 || /[α-ω]/.test(k)) && !STOP.has(k) && !EN.has(k)) EN.set(k, id); }
+  };
+  (GLOSS || []).forEach(l => { const id = nc++; l.split(',').forEach(x => add(x, id)); });
+  KB.forEach(s => s.t.forEach(t => t.k.forEach(x => { const m = norm(x); if (!(Z.test(m) ? ZH.has(m) : EN.has(ek(m)))) add(x, nc++); })));
+  /* longest term wins; nested = also collect the shorter terms inside it */
+  function terms(raw, nested) {
+    const s = norm(raw), ids = new Map(); let rest = s;
+    const hit = (id, len) => ids.set(id, Math.max(ids.get(id) || 0, len));
+    const ws = [...s.matchAll(/[a-z0-9]+|[α-ω]/g)], ks = ws.map(m => m[0].length < 4 ? m[0] : stem(m[0]));
+    for (let i = 0; i < ws.length; i++) for (let n = Math.min(6, ws.length - i); n > 0; n--) {
+      if (n > 1 && /[\u3400-\u9fff.;:?!]/.test(s.slice(ws[i].index, ws[i + n - 1].index))) continue;
+      const id = EN.get(ks.slice(i, i + n).join(' ')); if (id === undefined) continue;
+      hit(id, n * 3); if (nested) continue;
+      const a = ws[i].index, b = ws[i + n - 1].index + ws[i + n - 1][0].length; rest = rest.slice(0, a) + ' '.repeat(b - a) + rest.slice(b); i += n - 1; break;
+    }
+    for (let i = 0; i < s.length; i++) { if (!Z.test(s[i]) && !/[0-9a-z]/.test(s[i])) continue; for (let n = Math.min(zmax, s.length - i); n > 0; n--) {
+      const id = ZH.get(s.slice(i, i + n)); if (id === undefined) continue;
+      if (nested && n === 1) continue; hit(id, n); if (nested) continue;
+      rest = rest.slice(0, i) + ' '.repeat(n) + rest.slice(i + n); i += n - 1; break;
+    } }
+    return { ids, rest: toks(rest) };
+  }
+  const WHY = /\bwhy\b|为什么|为何|how come|reason|原因/, CMP = /differen|compare|\bvs\b|versus|distinguish|\bsame\b|区别|不同|分别|差别|差在|怎么分|一样|搞混|不一样|还是/, CALC = /calculat|work out|\bfind\b|how many|how much|怎么算|怎么求|多少|几倍|几个|计算/;
+  const intent = s => [WHY, CMP, CALC].map(r => r.test(s));
+  const topics = [], qas = [];
+  KB.forEach(s => s.t.forEach(t => {
+    const T = { s, t }; topics.push(T);
+    T.title = new Set(terms(t.en + ' ; ' + t.zh, true).ids.keys()); T.ids = new Set(terms([t.en, t.zh, t.te, t.tz, ...t.k].join(' ; '), true).ids.keys()); [...t.k].forEach(k => terms(k).ids.forEach((_, c) => T.ids.add(c))); T.head = new Set(terms([t.en, t.zh, ...t.k].join(' ; '), true).ids.keys()); t.k.forEach(k => terms(k).ids.forEach((_, c) => T.head.add(c)));
+    t.q.forEach(q => {
+      const a = { T, q, i: intent(norm(q.qe + ' ' + q.qz)) }, all = x => new Set([...terms(x).ids.keys(), ...terms(x, true).ids.keys()]);
+      const form = (e, z) => { const x = terms(e), y = terms(z); return { l: [x.rest, y.rest], core: new Set([...x.ids.keys(), ...y.ids.keys()]), qc: all(e + ' ; ' + z) }; };
+      a.v = [form(q.qe, q.qz), ...(q.k || []).map(x => Z.test(x) ? form('', x) : form(x, ''))]; // the question, plus other ways students ask it
+      a.ac = all(q.ae + ' ; ' + q.az); a.all = new Set([...a.v.flatMap(v => [...v.l[0], ...v.l[1]]), ...toks(q.ae + ' ' + q.az)]); qas.push(a);
+    });
+  }));
+  const df = {}, cf = {}; qas.forEach(a => { new Set(a.v.flatMap(v => [...v.l[0], ...v.l[1]])).forEach(w => df[w] = (df[w] || 0) + 1); new Set([...a.v.flatMap(v => [...v.qc]), ...a.ac]).forEach(c => cf[c] = (cf[c] || 0) + 1); });
+  const N = qas.length, idf = w => Math.log(1 + N / (df[w] || .5)), ci = c => Math.log(1 + N / ((cf[c] || .5) + 2));
+  const sum = (it, f) => { let t = 0; for (const x of it) t += f(x); return t; };
+  const allw = new Set(qas.flatMap(a => [...a.all]).concat(topics.flatMap(T => toks(T.t.te + ' ' + T.t.tz))));
+  const NAMES = [['addm', /add(itional)?\.? ?math|附加数学|0606|4037/], ['math', /math|数学|0580/], ['bio', /biology|\bbio\b|生物|0610/], ['chem', /chemistry|\bchem\b|化学|0620/], ['phys', /physics|物理|0625/], ['econ', /economics|\becon\b|经济学|^经济$|2281/], ['acc', /accounting|\baccounts\b|会计|7707|0452/], ['bus', /^business$|business studies|igcse business|o level business|商科|^商业$|商业(科|这科)|7081/], ['fle', /first language|第一语言|0500/], ['esl', /second language|\besl\b|第二语言|051[01]/]];
+  function ask(raw, subject) {
+    const q = norm(raw), named = (NAMES.find(n => n[1].test(q)) || [])[0];
+    if (/^(hi|hello|hey|yo|你好|您好|嗨|哈啰|哈喽|在吗|早安|good (morning|afternoon|evening))[\s!！.。~]*$/.test(q)) return { kind: 'hi' };
+    if (/^(ok|okay|thanks?|thank you|thx|谢谢|感谢|好的|明白了)[\s!！.。~]*(you|you so much|a lot|啦|了)?[\s!！.。~]*$/.test(q)) return { kind: 'thanks' };
+    if (/who are you|(are you|you are|you're) (a |an )?(real|human|robot|bot|ai|ian)|你是谁|你是(真人|机器人|老安|ai)|真人吗/.test(q)) return { kind: 'who' };
+    if (/kill myself|suicid|want to die|hurt myself|self.?harm|自杀|想死|不想活|自残|伤害自己/.test(q)) return { kind: 'care' };
+    const r = find(raw, q, subject || named);
+    if (named && !subject && r.kind === 'none' && toks(raw).length <= 4) return { kind: 'subject', s: KB.find(s => s.id === named) };
+    return r;
+  }
+  function find(raw, q, subject) {
+    const exact = qas.find(a => norm(a.q.qe) === q || norm(a.q.qz) === q || (a.q.k || []).some(k => norm(k) === q));
+    if (exact) return { kind: 'answer', T: exact.T, q: exact.q };
+    const X = terms(raw), qc = [...X.ids.keys()], ql = X.rest, qi = intent(q), nums = /\d/.test(q.replace(/\b(20\d\d|0[4-9]\d\d|0?51[01])\b/g, ''));
+    const Wc = sum(qc, ci), Wl = sum(ql, idf), zq = Z.test(q) ? 1 : 0;
+    const sub = T => subject ? (T.s.id === subject ? 1.12 : .88) : 1;
+    const one = (a, v) => {
+      const covQ = Wc ? sum(qc, c => v.qc.has(c) ? ci(c) : 0) / Wc : 0, cov = Wc ? sum(qc, c => v.qc.has(c) || a.ac.has(c) ? ci(c) : a.T.head.has(c) ? .7 * ci(c) : 0) / Wc : 0;
+      const rec = v.core.size ? sum(v.core, c => X.ids.has(c) ? ci(c) : 0) / (sum(v.core, ci) || 1) : 0;
+      const V = v.l[zq], lx = Wl && V.length ? sum(ql, w => V.includes(w) ? idf(w) ** 2 : 0) / (Math.sqrt(sum(ql, w => idf(w) ** 2)) * Math.sqrt(sum(V, w => idf(w) ** 2))) : 0;
+      const la = Wl ? sum(ql, w => a.all.has(w) ? idf(w) : 0) / Wl : 0;
+      const it = qi.some((x, i) => x && a.i[i]) ? .08 : qi.some(Boolean) && a.i.some(Boolean) ? -.06 : 0;
+      const con = Wc ? .55 * covQ + .15 * cov + .3 * rec : 0;
+      const w = Wc ? (Wl ? .72 : .95) : 0, s = (w * con + (1 - w) * Math.min(1, lx * .8 + la * .35) + it) * sub(a.T);
+      return { a, s, cov, covQ, rec, lx, la };
+    };
+    const qs = qas.map(a => a.v.map(v => one(a, v)).reduce((x, y) => y.s > x.s ? y : x)).sort((x, y) => y.s - x.s);
+    const b = qs[0], rival = b && qs.find(x => x.a.T.s !== b.a.T.s && x.s > b.s * .95 && x.covQ >= .9);
+    const prove = /\bprove|证明/.test(q);
+    // same words but a different kind of question, or most of the question unrecognised: not a real answer
+    const loose = x => ql.length > 1 && x.lx < .12 && (x.la < .3 && qc.length === 1 || (qi[1] && !x.a.i[1]) || (qi[0] && !x.a.i[0] && x.rec < .6));
+    const stray = x => qc.length === 1 && ql.length > 2 && !(qi.some((v, i) => v && x.a.i[i]) && ql.length < 4) && x.lx < .1 && x.la < .15; // one shared word, nothing else in common
+    const len = ql.length, alien = ql.filter(w => !allw.has(w)).length / Math.max(1, len), wantsDef = /^(what('s| is| are| does)|define|meaning of)\b|什么是|是什么|意思|定义/.test(q);
+    const ts = !Wc ? [] : topics.map(T => ({ T, h: sum(qc, c => T.head.has(c) ? ci(c) : 0) / Wc, v: sum(qc, c => T.ids.has(c) ? ci(c) : 0) / Wc, n: sum(qc, c => T.title.has(c) ? ci(c) : 0) / Wc })).map(x => ({ ...x, s: (.6 * x.h + .2 * x.v + .2 * x.n) * sub(x.T) })).sort((x, y) => y.s - x.s);
+    const t = ts[0], own = T => /^(lat|exam)$/.test(T.s.id);
+    // a bare term, or "what is X": the topic's own summary, unless a prepared answer defines X
+    if (t && t.h >= .99 && qc.length === 1 && !qi.some(Boolean) && !nums && len <= (wantsDef ? 1 : 0)) {
+      const def = qs.find(x => x.covQ >= .99 && x.rec >= .99 && x.s > .6 && /what (is|are|does)\b.*\b(mean)?|什么是|是什么|意思/.test(norm(x.a.q.qe + ' ' + x.a.q.qz)) && !x.a.i.some(Boolean) && !x.a.v[0].l[0].length);
+      if (def && def.a.T.s === t.T.s) return { kind: 'answer', T: def.a.T, q: def.a.q, d: def };
+      const ss = [...new Map(ts.filter(x => x.s >= t.s * .97).map(x => [x.T.s, x.T])).values()].filter((T, i, o) => o.length > 1);
+      if (ss.length && !subject) return { kind: 'choose', opts: ss.slice(0, 4) };
+      return { kind: 'topic', T: t.T, d: b };
+    }
+    // a clear match
+    if (b && Wc && b.cov >= .66 && b.covQ >= .5 && b.s >= .62 && !loose(b) && !(nums && ql.length > 2 && b.lx < .3)) {
+      if (rival && !subject && b.lx < .5) return { kind: 'choose', opts: [b.a.T, rival.a.T] };
+      return { kind: 'answer', T: b.a.T, q: b.a.q, d: b };
+    }
+    if (b && b.lx >= .62 && b.la >= .6 && (Wc ? b.cov >= .6 : !nums)) return { kind: 'answer', T: b.a.T, q: b.a.q, d: b };
+    if (!Wc) return { kind: 'none', d: b };
+    // questions about LAT and about the exams themselves
+    if (t && own(t.T) && t.h >= .6 && alien < .6) { const x = qs.find(x => x.a.T === t.T && x.covQ >= .5 && (x.lx > .1 || x.la > .3)); return x ? { kind: 'answer', T: t.T, q: x.a.q, d: x } : { kind: 'topic', T: t.T, d: b }; }
+    if (qc.length === 1 && alien > .5 && len > 3) return { kind: 'none', d: b };
+    // no ready answer: the closest prepared answer that covers the same ideas, else the topic's theory, else WhatsApp
+    const near = qs.slice(0, 40).filter(x => !own(x.a.T) && x.cov >= .75 && x.covQ >= .4).sort((x, y) => (y.s + .2 * y.cov) - (x.s + .2 * x.cov))[0];
+    if (near && near.s >= .44 && !stray(near) && !prove && !(qc.length === 1 && alien > .4 && len > 2)) return { kind: 'near', T: near.a.T, q: near.a.q, d: near };
+    if (t && t.v >= .75 && t.h >= .5 && (qc.length > 1 || t.h > .99 && (len <= 2 || len <= 3 && alien < .34)) && !prove && !own(t.T)) return { kind: 'theory', T: t.T, d: b };
+    return { kind: 'none', d: b };
+  }
+  return { ask, norm, topics, KB };
+}
+
+const WA = '60167500010', root = document.documentElement;
+const lang = () => root.dataset.l === 'zh' ? 'zh' : 'en';
+const TX = {
+  en: { sub: 'Automatic assistant · LAT Academy', open: 'Ask 老安 AI a question', close: 'Close chat', ph: 'Type your question…', send: 'Send', subs: 'Subjects', log: 'Chat with 老安 AI', tease: 'Stuck on a question? Ask 老安 AI',
+    hi: "Hi! I'm 老安 AI, LAT Academy's automatic assistant. I answer from a prepared set of O Level questions, so I'm not 老安 in person.\n\nPick a subject, or just type your question.",
+    again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, which: 'That word comes up in more than one subject. Which one do you mean?',
+    theory: "I don't have a ready answer to that exact question. Here is the theory behind it:", near: "I don't have a ready answer to that exact question. This one uses the same theory:", more: 'For more detail, ask us directly on WhatsApp.', still: 'Still not clear? Ask us on WhatsApp', wa: 'Ask on WhatsApp', rel: 'You might also want to ask:',
+    none: "I don't recognise that topic, so I won't guess. Send it to us on WhatsApp and we'll look at it, or pick a subject.", src: 'Source: Cambridge International', thanks: "You're welcome. Good luck with your revision!",
+    who: "I'm an automatic assistant, not a person. My answers were prepared by LAT Academy. To talk to a person, use WhatsApp.",
+    care: "I'm really sorry you're feeling this way. I'm only an automatic assistant, so please tell someone now: an adult you trust, or your local emergency number if you may be in danger. You deserve real support.",
+    err: "The answers didn't load. Please check your connection and try again, or ask us on WhatsApp.", note: 'Your question stays on this page until you press WhatsApp. Check important answers with your teacher.', msg: (q, s) => `Hi LAT Academy! I asked 老安 AI on your website${s ? ` (${s})` : ''}: "${q}" Can you explain more?` },
+  zh: { sub: 'LAT Academy 自动小助手', open: '问老安 AI', close: '关闭聊天', ph: '输入你的问题…', send: '发送', subs: '选科目', log: '和老安 AI 聊天', tease: '有题目不会？问老安 AI',
+    hi: '你好！我是老安 AI，LAT Academy 的自动小助手。我用准备好的 O Level 题库回答，不是老安本人。\n\n选一科，或直接输入问题。',
+    again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, which: '这个词好几科都有，你问的是哪一科？',
+    theory: '这一题我没有现成的答案，先讲背后的理论：', near: '这一题我没有现成的答案，先看用到同一个理论的这一题：', more: '想知道更多详情，直接 WhatsApp 问我们。', still: '还是不懂？WhatsApp 问我们', wa: 'WhatsApp 问我们', rel: '你可能也想问：',
+    none: '我认不出这个题目，不想乱猜。把问题用 WhatsApp 发给我们，我们帮你看；或先选一科。', src: '来源：Cambridge International', thanks: '不客气，复习加油！',
+    who: '我是自动小助手，不是真人。答案由 LAT Academy 事先准备。想和真人聊，请用 WhatsApp。',
+    care: '听到你这样，我很难过。我只是自动小助手，请现在就告诉一个你信任的大人；如果有危险，请马上打当地的紧急电话。你值得有人好好陪你。',
+    err: '答案没有加载成功。请检查网络再试一次，或用 WhatsApp 问我们。', note: '你打的问题只留在这个页面，按了 WhatsApp 才会发给我们。重要的答案请再和老师确认。', msg: (q, s) => `Hi LAT Academy！我在网站上问了老安 AI${s ? `（${s}）` : ''}：“${q}”，想请你们再解释一下。` }
+};
+/* on phones, leave room under the footer so the round button never covers the last line */
+const room = document.createElement('style'); room.textContent = '@media(max-width:600px){footer{padding-bottom:88px!important}}'; document.head.appendChild(room);
+const host = document.createElement('div'); host.id = 'laoan-ai'; document.body.appendChild(host);
+const R = host.attachShadow({ mode: 'open' });
+R.innerHTML = `<style>${CSS}</style>
+<div class="tease" hidden><button type="button" class="tt"></button><button type="button" class="tx" aria-label="×">×</button></div>
+<button type="button" class="fab" aria-expanded="false" aria-controls="panel">${FACE}</button>
+<section class="panel" id="panel" role="dialog" aria-modal="false" hidden>
+  <header><span class="av">${FACE2}</span><div><b>老安 AI</b><small class="sub"></small></div><button type="button" class="subs"></button><button type="button" class="x">×</button></header>
+  <div class="log" role="log" aria-live="polite" tabindex="0"></div>
+  <form><input id="laoan-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit">${SEND}</button></form>
+  <p class="note"></p>
+</section>`;
+const $ = s => R.querySelector(s), fab = $('.fab'), panel = $('.panel'), log = $('.log'), inp = $('input'), tease = $('.tease');
+let E = null, L = lang(), subj = null, started = false, loading = null;
+const name = s => L === 'zh' ? s.zh : s.en;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const label = () => { const T = TX[lang()]; fab.setAttribute('aria-label', T.open); $('.x').setAttribute('aria-label', T.close); $('.sub').textContent = T.sub; $('.subs').textContent = T.subs; inp.placeholder = T.ph; inp.setAttribute('aria-label', T.ph); $('form button').setAttribute('aria-label', T.send); $('.note').textContent = T.note; $('.tt').textContent = T.tease; panel.setAttribute('aria-label', T.log); log.setAttribute('aria-label', T.log); };
+const load = () => E ? Promise.resolve(E) : (loading = loading || fetch(BASE + 'kb.json?v=c9133f00').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => E = makeEngine(d.kb, d.t2s, d.gloss)).catch(e => { loading = null; throw e; }));
+const scroll = n => { const top = n.offsetTop - log.offsetTop - 10; log.scrollTop = Math.min(top, log.scrollHeight); };
+const say = parts => { const b = el('div', 'm bot'); parts.forEach(p => p && b.appendChild(typeof p === 'string' ? el('p', '', p) : p)); log.appendChild(b); return b; };
+const mine = t => { const b = el('div', 'm me', t); log.appendChild(b); return b; };
+const chips = a => { const d = el('div', 'chips'); a.forEach(([t, f]) => { const b = el('button', '', t); b.type = 'button'; b.onclick = f; d.appendChild(b); }); return d; };
+const wa = (q, s, cls, t) => { const a = el('a', cls, t); a.href = waURL(TX[L].msg(q, s)); a.target = '_blank'; a.rel = 'noopener'; return a; };
+const subjChips = () => chips(E.KB.map(s => [name(s), () => { subj = s.id; scroll(mine(name(s))); topicList(s); }]));
+const topicList = s => say([TX[L].pick(name(s)), chips(s.t.map(t => [L === 'zh' ? t.zh : t.en, () => { subj = s.id; const m = mine(L === 'zh' ? t.zh : t.en); topic({ s, t }, name(s) + ' · ' + (L === 'zh' ? t.zh : t.en)); scroll(m); }]))]);
+const src = t => { if (!t.l) return null; const a = el('a', 'src', TX[L].src); a.href = t.l; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const rel = (T, not) => { const qs = T.t.q.filter(q => q !== not); if (!qs.length) return null; const d = el('div'); d.append(el('p', 'k', TX[L].rel), chips(qs.map(q => [L === 'zh' ? q.qz : q.qe, () => { subj = T.s.id; const m = mine(L === 'zh' ? q.qz : q.qe); answer(T, q); scroll(m); }]))); return d; };
+const tag = T => el('span', 'tag', name(T.s) + ' · ' + (L === 'zh' ? T.t.zh : T.t.en));
+const answer = (T, q) => say([tag(T), L === 'zh' ? q.az : q.ae, src(T.t), wa(L === 'zh' ? q.qz : q.qe, name(T.s), 'still', TX[L].still), rel(T, q)]);
+const topic = (T, asked) => say([tag(T), L === 'zh' ? T.t.tz : T.t.te, src(T.t), rel(T), wa(asked, name(T.s), 'still', TX[L].still)]);
+const theory = (T, asked) => say([tag(T), TX[L].theory, el('p', 'th', L === 'zh' ? T.t.tz : T.t.te), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T)]);
+const near = (T, q, asked) => say([tag(T), TX[L].near, el('p', 'nq', L === 'zh' ? q.qz : q.qe), el('p', 'th', L === 'zh' ? q.az : q.ae), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T, q)]);
+function reply(q) {
+  const r = E.ask(q, subj), T = TX[L];
+  if (r.T) { subj = /^(lat|exam)$/.test(r.T.s.id) ? subj : r.T.s.id; }
+  if (r.kind === 'answer') answer(r.T, r.q);
+  else if (r.kind === 'near') near(r.T, r.q, q);
+  else if (r.kind === 'topic') topic(r.T, q);
+  else if (r.kind === 'theory') theory(r.T, q);
+  else if (r.kind === 'choose') say([T.which, chips(r.opts.map(o => [name(o.s) + ' · ' + (L === 'zh' ? o.t.zh : o.t.en), () => { subj = o.s.id; const m = mine(name(o.s)); const n = E.ask(q, o.s.id); n.kind === 'answer' && n.T.s === o.s ? answer(n.T, n.q) : n.kind === 'near' && n.T.s === o.s ? near(n.T, n.q, q) : /^(lat|exam)$/.test(o.s.id) ? topic(o, q) : theory(o, q); scroll(m); }]))]);
+  else if (r.kind === 'subject') { subj = r.s.id; topicList(r.s); }
+  else if (r.kind === 'hi') say([T.again, subjChips()]);
+  else if (r.kind === 'thanks') say([T.thanks]);
+  else if (r.kind === 'who') say([T.who, wa(q, '', 'wab', T.wa)]);
+  else if (r.kind === 'care') say([T.care]);
+  else say([T.none, wa(q, '', 'wab', T.wa), subjChips()]);
+}
+const fail = q => say([TX[L].err, wa(q || '…', '', 'wab', TX[L].wa)]);
+async function open() {
+  panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); host.classList.add('on'); hideTease(true);
+  if (!started) { started = true; L = lang(); const m = say([TX[L].hi]); m.firstChild.classList.add('pre'); try { await load(); m.appendChild(subjChips()); } catch (e) { started = false; m.remove(); fail(); } }
+  if (matchMedia('(hover:hover)').matches) inp.focus();
+}
+const shut = () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); host.classList.remove('on'); fab.focus(); };
+fab.onclick = () => panel.hidden ? open() : shut(); $('.x').onclick = shut;
+$('.subs').onclick = () => { subj = null; L = lang(); if (E) scroll(say([TX[L].again, subjChips()])); };
+panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } });
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); const q = inp.value.trim(); if (!q) return; inp.value = '';
+  L = /[\u3400-\u9fff]/.test(q) ? 'zh' : /[a-z]{3}/i.test(q) ? 'en' : lang();
+  const m = mine(q); try { await load(); reply(q); } catch (err) { fail(q); } scroll(m);
+});
+new MutationObserver(() => { label(); L = lang(); }).observe(root, { attributes: true, attributeFilter: ['data-l'] });
+/* small invitation, once per visit, after the visitor has scrolled a little */
+const seen = () => { try { return sessionStorage.getItem('laoan-seen'); } catch (e) { return null; } };
+const hideTease = keep => { tease.hidden = true; if (keep) try { sessionStorage.setItem('laoan-seen', '1'); } catch (e) {} };
+const onScroll = () => { if (scrollY < innerHeight * .8) return; removeEventListener('scroll', onScroll); if (!seen() && panel.hidden) { tease.hidden = false; setTimeout(() => hideTease(true), 9000); } };
+addEventListener('scroll', onScroll, { passive: true });
+$('.tt').onclick = open; $('.tx').onclick = () => hideTease(true);
+/* keep the panel above the phone keyboard */
+if (window.visualViewport) { const vv = visualViewport, fit = () => { host.style.setProperty('--vh', vv.height + 'px'); host.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
+label();
+})();
