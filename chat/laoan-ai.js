@@ -9,6 +9,9 @@ const SEND = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" s
 /* 老安 AI answer engine: matches a question to the prepared answers. Runs in the page, sends nothing anywhere. */
 function makeEngine(KB, T2S, GLOSS) {
   const simp = s => s.replace(/[\u3400-\u9fff]/g, c => T2S[c] || c);
+  /* chemistry symbols and a few short names count only in their proper capitals: Mg is magnesium, UM is a university */
+  const SYM = { MR: 'marginal revenue', Mg: 'magnesium', Al: 'aluminium', Na: 'sodium', Cl: 'chlorine', Cr: 'chromium', Cu: 'copper', Zn: 'zinc', Fe: 'iron', Ba: 'barium', Ca: 'calcium', Br: 'bromine', Li: 'lithium', Si: 'silicon', Ag: 'silver', Pb: 'lead', Mn: 'manganese', Ni: 'nickel', Co: 'cobalt', Be: 'beryllium', Sr: 'strontium', Rb: 'rubidium', Ar: 'argon', Ne: 'neon', Ti: 'titanium', UM: 'universiti malaya', SIT: 'singapore institute of technology', NP: 'ngee ann polytechnic', SP: 'singapore polytechnic', TP: 'temasek polytechnic', RP: 'republic polytechnic', NYP: 'nanyang polytechnic' };
+  const pre = s => String(s).normalize('NFKC').replace(/(?<![A-Za-z0-9])([A-Z][A-Za-z]{1,2})(?=[0-9]*[+\-⁺⁻−]|(?![A-Za-z0-9]))/g, (m, a) => Object.hasOwn(SYM, a) ? ' ' + SYM[a] + ' ' : m);
   const norm = s => simp(String(s).normalize('NFKC').toLowerCase()).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const STOP = new Set('a an the is are was were be been do does did what whats how why when which who where can could should would will i me my you your we to of in on for and or it its this that these those please help explain tell about with from as at by if not so mean means meaning difference between define definition describe give need know understand question vs than have has get got there their they any some use used find work out calculate happen happens one same say biology chemistry physics maths math mathematics accounting economics business igcse level subject student students question questions solve look'.split(' '));
   const ZSTOP = /请问|什么是|是什么|什么|怎么样|怎么|怎样|如何|为什么|为何|哪里|哪个|哪些|多少|可以|能不能|帮我|解释|一下|老师|我想问|想问|有什么|不一样|一不一样|一样吗|不同|区别|分别|差别|差在|差很多|怎么分|搞混|的|了|吗|呢|啊|吧|和|与|跟|是|有|会|要|我|你|在/g;
@@ -40,7 +43,7 @@ function makeEngine(KB, T2S, GLOSS) {
   const memo = new Map(), st = w => { let x = memo.get(w); if (x === undefined) memo.set(w, x = w.length < 4 ? w : stem(w)); return x; };
   /* ids: the longest terms, in order; every: also the shorter terms inside them; rest: the words left over */
   function terms(raw) {
-    const s = norm(raw), ids = new Map(), every = new Set(), cut = [];
+    const s = norm(pre(raw)), ids = new Map(), every = new Set(), cut = [];
     const ws = [...s.matchAll(/[a-z0-9]+|[α-ω]/g)], ks = ws.map(m => st(m[0]));
     for (let i = 0, free = 0; i < ws.length; i++) {
       let best = 0, bid; const mx = first.get(ks[i]); if (!mx) continue;
@@ -74,9 +77,30 @@ function makeEngine(KB, T2S, GLOSS) {
   const df = {}, cf = {}; qas.forEach(a => { new Set(a.v.flatMap(v => [...v.l[0], ...v.l[1]])).forEach(w => df[w] = (df[w] || 0) + 1); new Set([...a.v.flatMap(v => [...v.qc]), ...a.ac]).forEach(c => cf[c] = (cf[c] || 0) + 1); });
   const N = qas.length, idf = w => Math.log(1 + N / (df[w] || .5)), ci = c => Math.log(1 + N / ((cf[c] || .5) + 2));
   const sum = (it, f) => { let t = 0; for (const x of it) t += f(x); return t; };
+  const ALC = EN.get('a level');
+  /* ranking: every word, term and character pair of a question, in both languages, weighed by how rare it is */
+  const FILL = /请问|想问|什么|怎么|怎样|如何|为何|哪里|哪个|哪些|哪种|多少|可以|能不能|可不可以|是不是|要不要|有没有|帮我|解释|一下|老师|不一样|区别|差别|差在|搞混|搞不懂|不懂|不明白|老是|一直|可是|但是|不过|然后|到底|其实|应该|需要|这种|那种|这个|那个|这题|怎|咩|嘅|點|点样|唔|的|了|吗|嗎|呢|啊|吧|和|与|跟|同|是|有|会|要|我|你|在|就|才|都|也|很|把|被|用|去|来|做/g;
+  const feats = raw => {
+    const o = new Set(), s = pre(raw), n = norm(s); terms(raw).every.forEach(c => c !== ALC && o.add(c));
+    for (const w of n.match(/[a-z][a-z0-9'+-]*|[0-9]{4}/g) || []) if (!STOP.has(w) && w.length > 1) o.add('e' + stem(w));
+    for (const z of n.replace(FILL, ' ').match(/[\u3400-\u9fff]+/g) || []) for (let i = 0; i < z.length - 1; i++) o.add(z.slice(i, i + 2));
+    return o;
+  };
+  let DOC = null;
+  const index = () => {
+    const nq = new Map(), th = new Map(); topics.forEach(T => { const m = new Map(), ad = (x, w) => feats(x).forEach(f => m.set(f, Math.max(m.get(f) || 0, w))); ad(T.t.te + ' ; ' + T.t.tz, .4); ad(T.t.k.join(' ; ') + ' ; ' + T.t.en + ' ; ' + T.t.zh, 1); th.set(T, m); });
+    const D = qas.map(a => { const m = new Map(th.get(a.T)), ad = (x, w) => feats(x).forEach(f => m.set(f, Math.max(m.get(f) || 0, w))); ad(a.q.ae + ' ; ' + a.q.az, 1); [...(a.q.k || []), a.q.qe + ' ; ' + a.q.qz].forEach(x => ad(x, 3)); m.forEach((_, f) => nq.set(f, (nq.get(f) || 0) + 1)); return { a, m }; });
+    const w = f => Math.log(1 + D.length / ((nq.get(f) || .3) + .5)) * (nq.has(f) || Z.test(f) === false ? 1 : .5);
+    let av = 0; D.forEach(d => { d.l = 0; d.m.forEach((v, f) => d.l += (v >= 3 ? 1 : .15) * w(f)); av += d.l / D.length; }); D.forEach(d => d.l = .6 + .5 * d.l / av);
+    return DOC = { D, w };
+  };
+  function rank(raw, bias) {
+    const { D, w } = DOC || index(), f = [...feats(raw)].map(x => [x, w(x)]), tot = sum(f, x => x[1]) || 1;
+    return D.map(d => { let s = 0, q = 0, h = 0, n = 0; for (const [x, i] of f) { const v = d.m.get(x); if (v) { s += i * v / (v + d.l) * 1.6; n++; if (v >= 3) { q += i; h++; } } } s *= bias(d.a.T); return { a: d.a, s, c: s / tot, cq: q / tot, h, n }; }).sort((x, y) => y.s - x.s);
+  }
   const allw = new Set(qas.flatMap(a => [...a.all]).concat(topics.flatMap(T => toks(T.t.te + ' ' + T.t.tz))));
   const NAMES = [['addm', /add(itional)?\.? ?math|附加数学|0606|4037/], ['math', /math|数学|0580/], ['uni', /^(升学|大学|留学|申请大学|university|universities|uni|college|study abroad|apply to university)$/], ['bio', /biology|\bbio\b|生物|0610/], ['chem', /chemistry|\bchem\b|化学|0620/], ['phys', /physics|物理|0625/], ['econ', /economics|\becon\b|经济学|^经济$|2281/], ['acc', /accounting|\baccounts\b|会计|7707|0452/], ['bus', /^business$|business studies|igcse business|o level business|商科|^商业$|商业(科|这科)|7081/], ['fle', /first language|第一语言|0500/], ['esl', /second language|\besl\b|第二语言|051[01]/]];
-  const PLACE = [/singapore|新加坡|狮城/, /australia|澳洲|澳大利亚|\b(sydney|melbourne|brisbane|perth|canberra|adelaide)\b|悉尼|雪梨|墨尔本|布里斯班/, /malaysia|马来西亚|大马/, /hong ?kong|\bhk\b|香港/], ALC = EN.get('a level'), at = n => Math.ceil(n / 10);
+  const PLACE = [/singapore|新加坡|狮城|\bsg\b/, /australia|\baus\b|澳洲|澳大利亚|\b(sydney|melbourne|brisbane|perth|canberra|adelaide)\b|悉尼|雪梨|墨尔本|布里斯班/, /malaysia|马来西亚|大马/, /hong ?kong|\bhk\b|香港/], at = n => Math.ceil(n / 10);
   const ASPECT = [/deadline|\bclos(e|es|ing)\b|\bdue\b|last (day|date)|cut.?off date|\bwhen\b|application (date|period)|\bdates?\b|截止|什么时候|几时|何时|几月|申请(时间|日期)|开放申请/, /how (do|can|to|should|does)\b.*\bappl|application (process|steps?)|\bapply online|(怎么|怎样|如何|点样)(去)?申请|申请(流程|步骤|方法|方式)/, /application fee|申请费/, /tuition|\bfees?\b(?<!application fee)|\bcosts?\b|how much|expensive|学费|多少钱|费用|很贵|贵吗/, /ielts|toefl|english|雅思|托福|英语|英文/, /\buec\b|统考|独中/, /\bstpm\b/, /\ba[ -]?levels?\b/, /\bib\b|international baccalaureate|国际文凭/, /polytechnic|\bpoly\b|理工学院/, /gaokao|高考/, /hkdse|\bdse\b|文凭试/, /scholarship|奖学金/, /hostel|accommodation|dorm|住宿|宿舍/, /visa|student'?s? pass|签证|准证/];
   const COURSES = [/medicin|medical|\bmbbs\b|doctor|医/, /\blaw\b|法律|法学/, /engineer|工程/, /nurs|护理/, /computer|computing|\bcs\b|计算机|电脑|资讯/, /business|commerce|商科|商学/, /account|会计/, /econom|经济/, /pharmac|药剂|药学/, /dent|牙/, /architect|建筑/, /psycholog|心理/, /(?<!computer )scien(?!ce and tech)|理科/, /\barts\b|文科|文学院/, /finance|banking|金融|银行/], COURSE = new RegExp(COURSES.map(r => r.source).join('|'), 'g');
   const AL = /\ba[ -]?levels?\b|\bas[ -]levels?\b|高级水准|高中/, ADV = /^a(bio|chem|phys|math|econ|acc|bus)$/, base = id => ADV.test(id) ? id.slice(1) : id;
@@ -95,13 +119,15 @@ function makeEngine(KB, T2S, GLOSS) {
     if (named && !subject && r.kind === 'none' && toks(raw).length <= 4) return { kind: 'subject', s: KB.find(s => s.id === al) };
     return r;
   }
+  const HI = .5, GAP = 1.2, LO = .35, MIN = 8;
   function find(raw, q, subject) {
     const twins = (same.get(q) || []), exact = twins.find(a => a.T.s.id === subject) || twins[0];
     if (!subject && new Set(twins.map(a => base(a.T.s.id))).size > 1) return { kind: 'choose', opts: twins.map(a => a.T) };
     if (exact) return { kind: 'answer', T: exact.T, q: exact.q };
     const own = T => /^(lat|exam)$/.test(T.s.id);
-    const X = terms(raw), ql = X.rest, inst = [...terms(q.replace(/(怎么|怎样|如何)?申请(去)?/g, ' ')).ids.keys()].filter(c => INST.has(c)), place = PLACE.findIndex(p => p.test(q)) + 1,
+    const X = terms(raw), ql = X.rest, inst = /tuition grant|学费津贴|助学金|\bbond\b|三年合约|\biang\b|\bupu\b|留(在|下|港).*(工作|找工|做工)|stay.*work|打工|part.?time/.test(q) ? [] : [...terms(pre(raw).replace(/(怎么|怎麼|怎样|怎樣|如何)?申[请請](去)?/g, ' ')).ids.keys()].filter(c => INST.has(c)), place = PLACE.findIndex(p => p.test(q)) + 1,
       qc = [...X.ids.keys()].filter(c => (X.ids.get(c) > 1 || ql.length < 4) && (c !== ALC || inst.length)), qi = intent(q), nums = /\d/.test(q.replace(/\b(20\d\d|0[4-9]\d\d|0?51[01])\b/g, ''));
+    if (!inst.length && !place && (/\b(oxford|oxbridge|harvard|yale|stanford|princeton|mit|ucla|ucl|lse|ntnu|nccu|imperial college|king'?s college|warwick|durham|manchester|edinburgh|glasgow|toronto|mcgill|ubc|tsinghua|peking university|tu ?delft|eth zurich|waseda|kyushu|caltech|berkeley|ivy league|ucas)\b|cambridge (uni|college|interview)|牛津|哈佛|剑桥大学|剑桥的大学|麻省|斯坦福|耶鲁|台大|台湾大学|清华|北大|北京大学|政大|成大|东大|东京大学|早稻田|帝国理工|伦敦大学/.test(q) || /大学|\buni(versity|versities)?\b|留学/.test(q) && /\buk\b|\busa?\b|england|britain|taiwan|japan|canada|new zealand|korea|germany|英国|美国|台湾|日本|加拿大|新西兰|韩国|德国|中国/.test(q) && !/中国(学生|人)|台湾(学生|人)/.test(q))) return { kind: 'none', d: null };
     const uniq = /大学|升学|留学|universit|\buni\b|ielts|雅思|visa|签证/.test(q);
     // one university named: go by what is asked about it (dates, fees, English, which exam)
     if (inst.length === 1) {
@@ -138,8 +164,6 @@ function makeEngine(KB, T2S, GLOSS) {
     const ts = !Wc ? [] : topics.map(T => ({ T, h: sum(qc, c => T.head.has(c) ? ci(c) : 0) / Wc, v: sum(qc, c => T.ids.has(c) ? ci(c) : 0) / Wc, n: sum(qc, c => T.title.has(c) ? ci(c) : 0) / Wc })).map(x => ({ ...x, s: (.6 * x.h + .2 * x.v + .2 * x.n) * sub(x.T) })).sort((x, y) => y.s - x.s);
     // about university in general: ask which one
     if (uniq && !inst.length && !place && qc.length && b && [b.a.T, ts[0] && ts[0].T].some(T => T && T.s.id === 'uni')) return { kind: 'subject', s: KB.find(x => x.id === 'uni'), d: b };
-    // one shared word in a sentence about something else
-    if (b && qc.length === 1 && len > 1) { const m = qs.slice(0, 5).some(x => x.covQ >= .9 && (x.lx >= .15 || x.la >= .3)); if (!m && !(qi.some(Boolean) && len < 4 && qs.slice(0, 5).some(x => x.covQ >= .9 && qi.some((v, i) => v && x.a.i[i]))) && !(len < 3 && ts[0].n >= .99) && (alien > .3 || 1 / (1 + len * (zq ? .5 : 1)) < .3)) return { kind: 'none', d: b, off: 1 }; }
     // a bare term, or "what is X": the topic's own summary, unless a prepared answer defines X
     if (ts.length && qc.length === 1) { // one bare term: the topic that owns it, the basic level first
       const c = qc[0], own1 = x => (x.T.full.has(c) ? .3 : 0) + (x.T.lead.has(c) ? .15 : 0) + (!adv && !ADV.test(x.T.s.id) ? x.T.full.has(c) ? .3 : .1 : 0);
@@ -155,27 +179,22 @@ function makeEngine(KB, T2S, GLOSS) {
     }
     // a question about "a university" that depends on which one: let them pick
     const pick = x => x.a.T.s.id === 'uni' && !inst.length && !(place && GEN.includes(x.a.T.t.n));
-    if (b && !uniq && t && own(t.T) && t.h >= .6 && alien < .6) { const x = qs.find(x => x.a.T === t.T && x.covQ >= .5 && (x.lx > .1 || x.la > .3)); return x ? { kind: 'answer', T: t.T, q: x.a.q, d: x } : { kind: 'topic', T: t.T, d: b }; }
+    const R = rank(raw, T => own(T) ? .85 : T.s.id === 'uni' ? sub(T) : (ADV.test(T.s.id) ? (adv ? 1.12 : .97) : (adv ? .9 : 1)) * (subject && base(T.s.id) === base(subject) ? 1.08 : 1)), r0 = R[0], r1 = R[1];
+    if (r0 && own(r0.a.T) && r0.c >= .4 && r0.h && t && own(t.T) && t.h >= .6 && !uniq) return r0.cq >= .4 && r0.s >= r1.s * 1.12 ? { kind: 'answer', T: r0.a.T, q: r0.a.q, d: r0 } : { kind: 'topic', T: r0.a.T, d: b };
+    if (!inst.length && /\blat\b|老安|你们/.test(q) && /how much|price|fees?\b|cost|charge|学费|收费|价钱|价格|多少钱|费用/.test(q)) return { kind: 'topic', T: topics.find(x => x.s.id === 'lat' && x.t.n === 2), d: b };
+    if (!inst.length && !/考试|exam/.test(q) && /你们.{0,6}(教|上课|开课|课程|老师|小组|报名)|报名|试听|试课|trial (class|lesson)|老安是谁|\blat\b.{0,4}(在哪|是什么)|(how|want) (do i |can i )?(to )?(join|enrol|enroll|sign up)|where is lat\b/.test(q)) { const T = topics.find(x => x.s.id === 'lat' && x.t.n === 1); return R.length && r0.a.T === T && r0.cq >= .5 ? { kind: 'answer', T, q: r0.a.q, d: r0 } : { kind: 'topic', T, d: b }; }
     if (b && pick(b) && b.s >= .5) return { kind: 'subject', s: b.a.T.s, d: b };
-    // a clear match
-    if (b && Wc && b.cov >= .66 && b.covQ >= .5 && b.s >= .62 && !loose(b) && !(nums && ql.length > 2 && b.lx < .3)) {
-      if (rival && !subject && b.lx < .5) return { kind: 'choose', opts: [b.a.T, rival.a.T] };
-      return { kind: 'answer', T: b.a.T, q: b.a.q, d: b };
-    }
-    if (b && !loose(b) && (len > 1 || Wc) && b.lx >= .62 && b.la >= .6 && (Wc ? b.cov >= .6 : !nums)) return { kind: 'answer', T: b.a.T, q: b.a.q, d: b };
-    if (b && len > 1 && !prove && b.la >= .5 && (Wc ? b.cov >= .5 : 1)) { // little subject vocabulary, but the wording itself matches
-      if (!Wc && b.lx >= .45) return { kind: 'answer', T: b.a.T, q: b.a.q, d: b };
-      if (b.lx >= .3 && !own(b.a.T)) return { kind: 'near', T: b.a.T, q: b.a.q, d: b };
-    }
-    if (!Wc) return { kind: 'none', d: b };
-    // questions about LAT and about the exams themselves
-    if (t && own(t.T) && t.h >= .6 && alien < .6) { const x = qs.find(x => x.a.T === t.T && x.covQ >= .5 && (x.lx > .1 || x.la > .3)); return x ? { kind: 'answer', T: t.T, q: x.a.q, d: x } : { kind: 'topic', T: t.T, d: b }; }
-    if (qc.length === 1 && alien > .5 && len > 3) return { kind: 'none', d: b };
-    // no ready answer: the closest prepared answer that covers the same ideas, else the topic's theory, else WhatsApp
-    const near = qs.slice(0, 40).filter(x => !own(x.a.T) && x.cov >= .75 && x.covQ >= .4).sort((x, y) => (y.s + .2 * y.cov) - (x.s + .2 * x.cov))[0];
-    if (near && near.s >= .44 && !stray(near) && !(sums(near) && qc.length < 2) && !(qc.length === 1 && t && t.n >= .99 && near.lx < .1 && near.la < .3 && !qi.some((v, i) => v && near.a.i[i])) && !prove && !(qc.length === 1 && alien > .4 && len > 2)) return { kind: 'near', T: near.a.T, q: near.a.q, d: near };
-    if (t && t.v >= .75 && t.h >= .5 && (qc.length > 1 || t.h > .99 && (len <= 2 && (zq || !alien) || len <= 3 && alien < .34)) && !prove && !own(t.T)) return t.T.s.id === 'uni' && !inst.length && !place ? { kind: 'subject', s: t.T.s, d: b } : { kind: 'theory', T: t.T, d: b };
-    if (t && t.h >= .5 && t.n >= .4 && qc.length > 1 && !prove && !own(t.T)) return { kind: 'theory', T: t.T, d: b };
+    if (prove && !(b && /\bprove|证明/.test(norm(b.a.q.qe + b.a.q.qz)))) return { kind: 'none', d: b };
+    // rank all prepared questions: clearly the same one, answer; unsure, show the closest and let the student choose; else say so
+    if (!r0 || !r0.s) return { kind: 'none', d: b };
+    const gap = r0.s / (r1.s || .01), other = sums({ a: r0.a, la: 0 }), d = { ...b, c: r0.c, cq: r0.cq, h: r0.h, n: r0.n, rs: r0.s, gap };
+    // the wording and the subject terms agree with one prepared question
+    if (b && Wc && b.cov >= .66 && b.covQ >= .5 && b.s >= .62 && !loose(b) && !(nums && ql.length > 2 && b.lx < .3) && R.slice(0, 3).some(x => x.a === b.a) && !(rival && !subject && b.lx < .5)) return { kind: 'answer', T: b.a.T, q: b.a.q, d };
+    const lower = !adv && ADV.test(r0.a.T.s.id) && R.find(x => !ADV.test(x.a.T.s.id)), odd = r0.n < 4 && qi[2] && !r0.a.i[2]; // a basic question must not open an A Level answer, nor "how do I calculate" an answer that explains
+    if (r0.c >= HI && r0.cq >= .35 && r0.h > 1 && r0.s >= 11 && (gap >= GAP || gap >= 1.1 && r0.c >= .7) && !(lower && lower.s > r0.s * .8) && !odd) return { kind: other ? 'near' : 'answer', T: r0.a.T, q: r0.a.q, d };
+    if (r0.c >= LO && r0.s >= MIN && (r0.h > 1 || r0.h && r0.n > 2 || r0.n > 3)) { const o = R.slice(0, 4).filter((x, i) => i < 1 || x.s >= r0.s * .6), near2 = o.filter(x => base(x.a.T.s.id) === base(r0.a.T.s.id)).length; if (r0.c >= .5 || near2 > 1 && r0.cq >= .25 || near2 > 2) { const same = o.length > 1 && o[0].a.T === o[1].a.T && !own(r0.a.T); return { kind: 'maybe', T: r0.a.T, opts: o.filter(x => !same || base(x.a.T.s.id) === base(r0.a.T.s.id)).map(x => ({ s: x.a.T.s, t: x.a.T.t, q: x.a.q })), same, d }; } }
+    // nothing close, but the topic is plain: its theory
+    if (t && !prove && !own(t.T) && (t.v >= .75 && t.h >= .5 && (qc.length > 1 || t.h > .99 && (len <= 2 && (zq || !alien) || len <= 3 && alien < .34)) || t.h >= .5 && t.n >= .4 && qc.length > 1) && !(len > 2 && alien > .5)) return t.T.s.id === 'uni' && !inst.length && !place ? { kind: 'subject', s: t.T.s, d: b } : { kind: 'theory', T: t.T, d: b };
     return { kind: 'none', d: b };
   }
   return { ask, norm, topics, KB };
@@ -186,7 +205,7 @@ const lang = () => root.dataset.l === 'zh' ? 'zh' : 'en';
 const TX = {
   en: { sub: 'Automatic assistant · LAT Academy', open: 'Ask 老安 AI a question', close: 'Close chat', ph: 'Type your question…', send: 'Send', subs: 'Subjects', log: 'Chat with 老安 AI', tease: 'Stuck on a question? Ask 老安 AI',
     hi: "Hi! I'm 老安 AI, LAT Academy's automatic assistant. I answer from prepared IGCSE, O Level and A Level questions and university entry pages, so I'm not 老安 in person.\n\nPick a subject, or just type your question.",
-    again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, which: 'That word comes up in more than one subject. Which one do you mean?',
+    again: 'Pick a subject, or just type your question.', pick: s => `${s}: which topic? You can also type your question.`, maybe: "I don't have exactly this question. Did you mean one of these?", noq: 'None of these? Send us your question on WhatsApp.', which: 'That word comes up in more than one subject. Which one do you mean?',
     theory: "I don't have a ready answer to that exact question. Here is the theory behind it:", bg: "I don't have a ready answer to that exact question. Here is some background:", near: "I don't have a ready answer to that exact question. This is the closest one I have:", more: 'For more detail, ask us directly on WhatsApp.', still: 'Still not clear? Ask us on WhatsApp', wa: 'Ask on WhatsApp', rel: 'You might also want to ask:', all: n => `Show ${n} more`, wait: 'Getting the answers ready…',
     none: "I don't recognise that topic, so I won't guess. Send it to us on WhatsApp and we'll look at it, or pick a subject.", src: 'Source: Cambridge International', off: (d, y) => `Official page, checked ${d}${y === 'not stated' ? '' : ' · ' + y}`, sure: 'Requirements, fees and dates change every year. Check the official page again before you apply.', past: 'A date in this answer has already passed. Check the official page for the next intake.',
     uni: 'Which university or place? If yours is not here, ask us on WhatsApp.', gO: 'IGCSE and O Level', gA: 'A Level', gU: 'University and more', places: ['Singapore', 'Australia', 'Malaysia', 'Hong Kong'], thanks: "You're welcome. Good luck with your revision!",
@@ -195,7 +214,7 @@ const TX = {
     err: "The answers didn't load. Please check your connection and try again, or ask us on WhatsApp.", note: 'Your question stays on this page until you press WhatsApp. Check important answers with your teacher.', msg: (q, s) => `Hi LAT Academy! I asked 老安 AI on your website${s ? ` (${s})` : ''}: "${q}" Can you explain more?` },
   zh: { sub: 'LAT Academy 自动小助手', open: '问老安 AI', close: '关闭聊天', ph: '输入你的问题…', send: '发送', subs: '选科目', log: '和老安 AI 聊天', tease: '有题目不会？问老安 AI',
     hi: '你好！我是老安 AI，LAT Academy 的自动小助手。我用准备好的 IGCSE、O Level、A Level 和大学升学资料回答，不是老安本人。\n\n选一科，或直接输入问题。',
-    again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, which: '这个词好几科都有，你问的是哪一科？',
+    again: '选一科，或直接输入问题。', pick: s => `${s}：想问哪个题目？也可以直接打字。`, maybe: '这一题我没有完全一样的答案。你想问的是不是这几题？', noq: '都不是的话，把你的问题用 WhatsApp 发给我们。', which: '这个词好几科都有，你问的是哪一科？',
     theory: '这一题我没有现成的答案，先讲背后的理论：', bg: '这一题我没有现成的答案，先给你一点背景：', near: '这一题我没有现成的答案，先看最接近的这一题：', more: '想知道更多详情，直接 WhatsApp 问我们。', still: '还是不懂？WhatsApp 问我们', wa: 'WhatsApp 问我们', rel: '你可能也想问：', all: n => `再看 ${n} 题`, wait: '正在准备答案…',
     none: '我认不出这个题目，不想乱猜。把问题用 WhatsApp 发给我们，我们帮你看；或先选一科。', src: '来源：Cambridge International', off: (d, y) => `官网资料，${d} 查${y === 'not stated' ? '' : ' · ' + y}`, sure: '入学要求、学费和日期每年都会变，申请前请再看一次官网。', past: '这个答案里有日期已经过了，下一次的日期请看官网。',
     uni: '你想问哪一间大学或哪个地区？这里没有的，可以用 WhatsApp 问我们。', gO: 'IGCSE 和 O Level', gA: 'A Level', gU: '升学和其他', places: ['新加坡', '澳大利亚', '马来西亚', '香港'], thanks: '不客气，复习加油！',
@@ -222,7 +241,7 @@ const name = s => L === 'zh' ? s.zh : s.en;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const label = () => { const T = TX[lang()]; fab.setAttribute('aria-label', T.open); $('.x').setAttribute('aria-label', T.close); $('.sub').textContent = T.sub; $('.subs').textContent = T.subs; inp.placeholder = T.ph; inp.setAttribute('aria-label', T.ph); $('form button').setAttribute('aria-label', T.send); $('.note').textContent = T.note; $('.tt').textContent = T.tease; panel.setAttribute('aria-label', T.log); log.setAttribute('aria-label', T.log); };
-const load = () => E ? Promise.resolve(E) : (loading = loading || fetch(BASE + 'kb.json?v=c4ad7b3b').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => E = makeEngine(d.kb, d.t2s, d.gloss)).catch(e => { loading = null; throw e; }));
+const load = () => E ? Promise.resolve(E) : (loading = loading || fetch(BASE + 'kb.json?v=dba10709').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => E = makeEngine(d.kb, d.t2s, d.gloss)).catch(e => { loading = null; throw e; }));
 const scroll = n => { const top = n.offsetTop - log.offsetTop - 10; log.scrollTop = Math.min(top, log.scrollHeight); };
 const say = parts => { const b = el('div', 'm bot'); parts.forEach(p => p && b.appendChild(typeof p === 'string' ? el('p', '', p) : p)); log.appendChild(b); return b; };
 const mine = t => { const b = el('div', 'm me', t); log.appendChild(b); return b; };
@@ -248,18 +267,21 @@ const rel = (T, not, max = 4) => {
   return d;
 };
 const tag = T => el('span', 'tag', name(T.s) + ' · ' + (L === 'zh' ? T.t.zh : T.t.en));
-const answer = (T, q) => say([tag(T), L === 'zh' ? q.az : q.ae, ...facts(q), src(T.t), wa(L === 'zh' ? q.qz : q.qe, name(T.s), 'still', TX[L].still), rel(T, q)]);
+const answer = (T, q, asked) => say([tag(T), asked && el('p', 'nq', L === 'zh' ? q.qz : q.qe), L === 'zh' ? q.az : q.ae, ...facts(q), src(T.t), wa(asked || (L === 'zh' ? q.qz : q.qe), name(T.s), 'still', TX[L].still), rel(T, q)]);
 const topic = (T, asked) => say([tag(T), L === 'zh' ? T.t.tz : T.t.te, src(T.t), rel(T, null, 8), wa(asked, name(T.s), 'still', TX[L].still)]);
 const theory = (T, asked) => say([tag(T), T.s.id === 'uni' ? TX[L].bg : TX[L].theory, el('p', 'th', L === 'zh' ? T.t.tz : T.t.te), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T)]);
 const near = (T, q, asked) => say([tag(T), TX[L].near, el('p', 'nq', L === 'zh' ? q.qz : q.qe), el('p', 'th', L === 'zh' ? q.az : q.ae), ...facts(q), src(T.t), TX[L].more, wa(asked, name(T.s), 'wab', TX[L].wa), rel(T, q)]);
+const maybe = (r, asked) => say([r.same && tag(r.T), TX[L].maybe, chips(r.opts.map(o => [(r.same ? '' : name(o.s) + ' · ') + (L === 'zh' ? o.q.qz : o.q.qe), () => { subj = o.s.id; const m = mine(L === 'zh' ? o.q.qz : o.q.qe); answer(o, o.q); scroll(m); }])),
+  ...(r.same && r.T.s.id !== 'uni' ? [TX[L].theory, el('p', 'th', L === 'zh' ? r.T.t.tz : r.T.t.te), src(r.T.t)] : []), TX[L].noq, wa(asked, r.same ? name(r.T.s) : '', 'wab', TX[L].wa)]);
 function reply(q) {
   const r = E.ask(q, subj), T = TX[L];
-  if (r.T) { subj = /^(lat|exam)$/.test(r.T.s.id) ? subj : r.T.s.id; }
-  if (r.kind === 'answer') answer(r.T, r.q);
+  if (r.T && (r.kind !== 'maybe' || r.same)) { subj = /^(lat|exam)$/.test(r.T.s.id) ? subj : r.T.s.id; }
+  if (r.kind === 'answer') answer(r.T, r.q, [r.q.qe, r.q.qz].some(x => E.norm(x) === E.norm(q)) ? '' : q);
+  else if (r.kind === 'maybe') maybe(r, q);
   else if (r.kind === 'near') near(r.T, r.q, q);
   else if (r.kind === 'topic') topic(r.T, q);
   else if (r.kind === 'theory') theory(r.T, q);
-  else if (r.kind === 'choose') say([T.which, chips(r.opts.map(o => [name(o.s) + ' · ' + (L === 'zh' ? o.t.zh : o.t.en), () => { subj = o.s.id; const m = mine(name(o.s)); const n = E.ask(q, o.s.id); n.kind === 'answer' && n.T.s === o.s ? answer(n.T, n.q) : n.kind === 'near' && n.T.s === o.s ? near(n.T, n.q, q) : /^(lat|exam)$/.test(o.s.id) ? topic(o, q) : theory(o, q); scroll(m); }]))]);
+  else if (r.kind === 'choose') say([T.which, chips(r.opts.map(o => [name(o.s) + ' · ' + (L === 'zh' ? o.t.zh : o.t.en), () => { subj = o.s.id; const m = mine(name(o.s)); const n = E.ask(q, o.s.id); n.kind === 'answer' && n.T.s === o.s ? answer(n.T, n.q, q) : n.kind === 'maybe' && n.T.s === o.s && n.same ? maybe(n, q) : n.kind === 'near' && n.T.s === o.s ? near(n.T, n.q, q) : /^(lat|exam)$/.test(o.s.id) ? topic(o, q) : theory(o, q); scroll(m); }]))]);
   else if (r.kind === 'subject') { subj = r.s.id; topicList(r.s); }
   else if (r.kind === 'hi') say([T.again, subjChips()]);
   else if (r.kind === 'thanks') say([T.thanks]);
